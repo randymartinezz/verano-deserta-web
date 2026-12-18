@@ -8,6 +8,14 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed.' });
   }
 
+  // Ticket sales are closed unless TICKET_SALES_OPEN is explicitly "true".
+  // The canceled Dec 31, 2026 event (LA CENA / After Party) must not be purchasable,
+  // including through direct or legacy requests to this endpoint.
+  // The Stripe integration, webhook, and fulfillment stay in place for future events.
+  if (process.env.TICKET_SALES_OPEN !== 'true') {
+    return res.status(410).json({ error: 'Ticket sales are currently closed.' });
+  }
+
   const { ticketType, quantity } = req.body;
 
   // Validate ticket type — only keys explicitly configured server-side are accepted.
