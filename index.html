@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/opt/hero/hero-mobile-750.avif 750w, assets/opt/hero/hero-mobile-1080.avif 1080w" imagesizes="100vw" media="(max-width: 899px)">
   <title>VERANO DESERT® — Premium Experiences in Punta Cana</title>
   <meta name="description" content="VERANO DESERT® curates premium music and nightlife experiences in Punta Cana, Dominican Republic. Explore our past experiences and follow us for what comes next.">
   <meta name="keywords" content="VERANO DESERT, Punta Cana events, eventos Punta Cana, electronic music Punta Cana, exclusive events Punta Cana, luxury events Punta Cana, nightlife Punta Cana, premium experiences Punta Cana, DJ events Punta Cana">
@@ -2984,6 +2985,166 @@
       filter: brightness(0) invert(1);
     }
 
+
+    /* ═══════════════════════════════════════════════════════════
+       CHAPTER 01 — CINEMATIC HERO (mobile first)
+       Scroll progress --p (0→1) is set by a small rAF script.
+       Reduced motion: static image, no scale/fade/translate.
+    ═══════════════════════════════════════════════════════════ */
+    #cine-hero {
+      --p: 0;
+      position: relative;
+      height: 160vh;               /* fallback */
+      height: 160svh;              /* 100svh stage + 60svh of scroll-linked motion */
+      background: #09080a;
+      overflow-x: clip;
+    }
+    #cine-hero .ch-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #cine-hero .ch-media,
+    #cine-hero .ch-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #cine-hero .ch-media img {
+      object-fit: cover;
+      object-position: center 40%;
+      transform: scale(calc(1.04 + 0.12 * var(--p)));
+      transform-origin: 50% 45%;
+      will-change: transform;
+    }
+    #cine-hero .ch-shade {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(9,8,10,.62) 0%, rgba(9,8,10,.08) 30%, rgba(9,8,10,.2) 62%, rgba(9,8,10,.9) 100%),
+        radial-gradient(ellipse 90% 60% at 50% 45%, transparent 40%, rgba(9,8,10,.55) 100%);
+      opacity: calc(0.85 + 0.15 * var(--p));
+    }
+    #cine-hero .ch-veil {               /* darkens the image as the next chapter arrives */
+      position: absolute;
+      inset: 0;
+      background: #09080a;
+      opacity: calc(var(--p) * 0.6);
+      pointer-events: none;
+    }
+    #cine-hero .ch-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 max(1.5rem, env(safe-area-inset-left)) 0 max(1.5rem, env(safe-area-inset-right));
+      transform: translateY(calc(var(--p) * -14vh));
+      opacity: calc(1 - var(--p) * 1.25);
+    }
+    #cine-hero .ch-eyebrow {
+      font-size: 0.62rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: #B08A50;
+      margin-bottom: 1.6rem;
+    }
+    #cine-hero h1 { margin: 0; line-height: 0; }
+    #cine-hero .ch-logo {
+      width: min(72vw, 340px);
+      height: auto;
+      filter: brightness(0) invert(1);
+    }
+    #cine-hero .ch-line {
+      margin-top: 1.8rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.46em;
+      text-transform: uppercase;
+      color: rgba(232,226,217,.78);
+    }
+    #cine-hero .ch-cue-wrap {
+      position: absolute;
+      z-index: 2;
+      left: 0;
+      right: 0;
+      bottom: calc(1.6rem + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      opacity: calc(1 - var(--p) * 4);
+    }
+    #cine-hero .ch-cue {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 44px;
+      min-height: 44px;
+      color: rgba(232,226,217,.62);
+      font-size: 0.56rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    #cine-hero .ch-cue i {
+      display: block;
+      width: 1px;
+      height: 42px;
+      background: linear-gradient(to bottom, #B08A50, transparent);
+      animation: ch-cue 2.2s ease-in-out infinite;
+      transform-origin: top;
+    }
+    @keyframes ch-cue {
+      0%   { transform: scaleY(0); opacity: 1; }
+      60%  { transform: scaleY(1); opacity: 1; }
+      100% { transform: scaleY(1); opacity: 0; }
+    }
+    /* entrance after the age gate */
+    #main.visible #cine-hero .ch-eyebrow { animation: hv-fade 1.2s ease 0.2s both; }
+    #main.visible #cine-hero h1          { animation: hv-fade 1.6s ease 0.45s both; }
+    #main.visible #cine-hero .ch-line    { animation: hv-fade 1.2s ease 0.95s both; }
+    #main.visible #cine-hero .ch-cue     { animation: hv-fade 1.0s ease 1.4s both; }
+
+    /* curtain: the next chapter slides over the pinned hero */
+    #cine-hero + .divider { display: none; }
+    #cine-hero ~ #gallery-recap {
+      position: relative;
+      z-index: 3;
+      margin-top: -30vh;
+      margin-top: -30svh;
+      box-shadow: 0 -40px 60px 10px #000;
+    }
+
+    @media (max-width: 370px) {
+      #cine-hero .ch-eyebrow { font-size: 0.56rem; letter-spacing: 0.28em; }
+      #cine-hero .ch-line    { font-size: 0.6rem;  letter-spacing: 0.3em; }
+    }
+
+    /* tablet / desktop adaptation (first pass; refined in the desktop phase) */
+    @media (min-width: 900px) {
+      #cine-hero .ch-media img { object-position: center 50%; }
+      #cine-hero .ch-logo { width: min(34vw, 460px); }
+      #cine-hero .ch-eyebrow { font-size: 0.7rem; }
+      #cine-hero .ch-line { font-size: 0.74rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #cine-hero { height: auto; }
+      #cine-hero .ch-stage { position: relative; }
+      #cine-hero .ch-media img,
+      #cine-hero .ch-content { transform: none !important; }
+      #cine-hero .ch-content, #cine-hero .ch-cue-wrap { opacity: 1; }
+      #cine-hero .ch-veil { opacity: 0; }
+      #cine-hero .ch-cue i { animation: none; }
+      #cine-hero ~ #gallery-recap { margin-top: 0; box-shadow: none; }
+      #main.visible #cine-hero .ch-eyebrow,
+      #main.visible #cine-hero h1,
+      #main.visible #cine-hero .ch-line,
+      #main.visible #cine-hero .ch-cue { animation: hv-fade 0.2s ease both; }
+    }
   </style>
 </head>
 <body>
@@ -3092,7 +3253,7 @@
       <ul class="nvo-list">
 
         <li class="nvo-item">
-          <a href="#home-hero" class="nvo-link" data-close>
+          <a href="#cine-hero" class="nvo-link" data-close>
             <span class="nvo-num">01</span>
             <span class="nvo-name">Home</span>
           </a>
@@ -3124,28 +3285,25 @@
   <!-- ── MAIN (real homepage — starts with gallery) ── -->
   <div id="main">
 
-    <!-- 1. BRAND HERO — evergreen VERANO DESERT® presentation -->
-    <section id="home-hero">
-
-      <div class="hero-quien-logo-wrap hv-elem-1">
-        <img src="assets/logos/primary/logo.png" alt="VERANO DESERT®" class="hero-quien-logo" style="filter: brightness(0) invert(1);">
+    <!-- 1. CHAPTER 01 — CINEMATIC HERO (mobile first) -->
+    <section id="cine-hero" aria-label="VERANO DESERT®">
+      <div class="ch-stage">
+        <picture class="ch-media">
+          <source media="(min-width: 900px)" type="image/avif" srcset="assets/opt/hero/hero-desktop-1280.avif 1280w, assets/opt/hero/hero-desktop-1920.avif 1920w" sizes="100vw">
+          <source media="(min-width: 900px)" type="image/webp" srcset="assets/opt/hero/hero-desktop-1280.webp 1280w, assets/opt/hero/hero-desktop-1920.webp 1920w" sizes="100vw">
+          <source type="image/avif" srcset="assets/opt/hero/hero-mobile-750.avif 750w, assets/opt/hero/hero-mobile-1080.avif 1080w" sizes="100vw">
+          <source type="image/webp" srcset="assets/opt/hero/hero-mobile-750.webp 750w, assets/opt/hero/hero-mobile-1080.webp 1080w" sizes="100vw">
+          <img src="assets/opt/hero/hero-mobile-1080.webp" alt="" width="1080" height="1920" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="ch-shade" aria-hidden="true"></div>
+        <div class="ch-veil" aria-hidden="true"></div>
+        <div class="ch-content">
+          <p class="ch-eyebrow">Punta Cana &mdash; Dominican Republic</p>
+          <h1><img class="ch-logo" src="assets/logos/primary/logo.png" alt="VERANO DESERT®" width="1153" height="670"></h1>
+          <p class="ch-line">Music &middot; Culture &middot; Experience</p>
+        </div>
+        <div class="ch-cue-wrap"><a class="ch-cue" href="#gallery-recap" aria-label="Scroll to the next chapter"><span>Scroll</span><i aria-hidden="true"></i></a></div>
       </div>
-
-      <div class="hero-dresscode hv-sub-byline">
-        <p class="hero-dresscode-line1">Punta Cana &mdash; Dominican Republic</p>
-        <p class="hero-dresscode-line2">Curated Experiences</p>
-      </div>
-
-      <div class="hero-divider hv-elem-5"></div>
-
-      <div class="hero-event-block hv-elem-6">
-        <p class="hero-event-label">Music &middot; Design &middot; Nightlife</p>
-      </div>
-
-      <a href="#events" class="btn hv-elem-7">Past Experiences</a>
-
-      <p class="hero-urgency hv-elem-8">The Next Chapter Is Coming &mdash; Follow @veranodesert</p>
-
     </section>
 
     <div class="divider"></div>
@@ -3811,5 +3969,27 @@
     })();
   </script>
 
+
+  <!-- ── CHAPTER 01 hero: scroll progress (passive, rAF, off for reduced motion) ── -->
+  <script>
+  (function () {
+    var hero = document.getElementById('cine-hero');
+    if (!hero || !window.requestAnimationFrame) return;
+    var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var ticking = false;
+    function update() {
+      ticking = false;
+      if (mq.matches) { hero.style.setProperty('--p', 0); return; }
+      var r = hero.getBoundingClientRect();
+      var range = r.height - window.innerHeight;
+      var p = range > 0 ? Math.min(1, Math.max(0, -r.top / range)) : 0;
+      hero.style.setProperty('--p', p.toFixed(4));
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  })();
+  </script>
 </body>
 </html>
