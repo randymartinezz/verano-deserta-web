@@ -77,7 +77,6 @@ h1 { font-variation-settings: 'opsz' 34; letter-spacing: -0.022em; line-height: 
 .icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .icon:not(.is-on) .when-on, .icon.is-on .when-off { display: none; }
 
-@media (max-width: 359px) { .hero-cta .btn { padding: 0 1.1rem; } }
 
 /* ── age gate ── */
 #gate {
@@ -114,8 +113,8 @@ h1 { font-variation-settings: 'opsz' 34; letter-spacing: -0.022em; line-height: 
 #hero-video.on { opacity: 1; }
 .hero-shade { display: none; }
 .hero-controls { display: flex; justify-content: flex-end; gap: 0.6rem; padding: 0.9rem var(--pad) 0; }
-.hero-in { margin: auto 0; padding: 1.25rem var(--pad); }
-h1 { font-size: clamp(2.9rem, 14.2vw, 7rem); }
+.hero-in { margin: clamp(0rem, 5svh - 1.6rem, 3rem) 0 auto; padding: 0.75rem var(--pad) 1.25rem; }
+h1 { font-size: clamp(2.9rem, 16.4vw, 6.6rem); }
 h1 span { display: block; }
 .hero-sub { margin-top: 1.25rem; max-width: 27em; color: var(--cream); }
 .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 1.75rem; }
@@ -153,7 +152,12 @@ h1 span { display: block; }
 }
 @media (min-aspect-ratio: 1001/1000) and (max-height: 500px) { .hero-scroll { display: none; } }
 
-/* ── desktop ── */
+/* ── small phones and desktop ── */
+@media (max-width: 359px) {
+  h1 { font-size: 2.9rem; }
+  .hero-sub, .hero-cta { margin-top: 1rem; }
+  .hero-cta .btn { padding: 0 1.1rem; }
+}
 @media (min-width: 1000px) {
   #nav img { width: 104px; }
 }
