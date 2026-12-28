@@ -152,7 +152,7 @@
       padding: 4rem 2rem 18rem;
       text-align: center;
       overflow: hidden;
-      background: #0d0b09 url('assets/hero-images/hero-age.png') no-repeat center center / cover;
+      background: #0d0b09 url('assets/opt/gate/hero-age.webp') no-repeat center center / cover;
       transition: opacity 0.65s ease;
     }
 
@@ -1389,7 +1389,7 @@
     #concept {
       padding: 9rem 2rem;
       text-align: center;
-      background: var(--black) url('assets/images/experience.png') no-repeat center / cover;
+      background: var(--black) url('assets/opt/bg/experience.webp') no-repeat center / cover;
       position: relative;
     }
 
@@ -1519,7 +1519,7 @@
     #final-cta {
       padding: 9rem 2rem;
       text-align: center;
-      background: #0a0809 url('assets/hero-images/hero-age.png') no-repeat center 35% / cover;
+      background: #0a0809 url('assets/opt/gate/hero-age.webp') no-repeat center 35% / cover;
       position: relative;
     }
 
@@ -2038,7 +2038,7 @@
       text-align: center;
       position: relative;
       overflow: hidden;
-      background: #0a0809 url('assets/images/cta.png') no-repeat center 38% / cover;
+      background: #0a0809 url('assets/opt/bg/cta.webp') no-repeat center 38% / cover;
     }
 
     /* dark luxury overlay — cinematic top/bottom fade */
@@ -2984,6 +2984,223 @@
       filter: brightness(0) invert(1);
     }
 
+    /* ─────────────────────────────────────────
+       READABLE TEXT — phones and tablets
+       No reading text below 12px. Tracking is reduced so the larger
+       sizes keep the same line rhythm. Desktop is unchanged.
+    ───────────────────────────────────────── */
+    @media (max-width: 900px), (max-width: 1000px) and (max-height: 500px) {
+      #hero .ag-sub,
+      #main > footer .footer-text,
+      #hero .footer-text,
+      .footer-copyright,
+      #main > footer .footer-copyright,
+      .nvo-num,
+      .nvo-footer-text,
+      .nvo-footer-est,
+      .hero-dresscode-line1,
+      .hero-dresscode-line2,
+      #home-hero .hero-event-label,
+      #home-hero .hero-urgency,
+      .gr-label,
+      .gr-sub,
+      .gr-counter,
+      .gr-view-all,
+      .concept-label,
+      .concept-trust,
+      .concept-detail,
+      .arc-info-location,
+      .arc-info-desc,
+      .arc-info-cta,
+      .sound-label,
+      .sound-sub,
+      .final-cta-label,
+      .final-cta-sub,
+      .footer-email,
+      #main > footer .footer-email {
+        font-size: 0.75rem;
+      }
+
+      #hero .ag-btn,
+      #home-hero .btn,
+      #final-cta .btn {
+        font-size: 0.8125rem;
+        letter-spacing: 0.2em;
+        padding-left: 1.4rem;
+        padding-right: 1.4rem;
+      }
+
+      #hero .ag-sub,
+      .hero-dresscode-line1,
+      .hero-dresscode-line2,
+      #home-hero .hero-event-label,
+      #home-hero .hero-urgency,
+      .gr-label,
+      .gr-sub,
+      .concept-label,
+      .concept-trust,
+      .concept-detail,
+      .sound-label,
+      .sound-sub,
+      .final-cta-label,
+      .final-cta-sub,
+      .footer-email,
+      #main > footer .footer-email,
+      .nvo-footer-text {
+        letter-spacing: 0.16em;
+        line-height: 1.6;
+      }
+
+      #hero .footer-text,
+      #main > footer .footer-text,
+      .footer-copyright,
+      #main > footer .footer-copyright {
+        letter-spacing: 0.02em;
+        line-height: 1.55;
+        text-transform: none;
+      }
+
+      /* age gate: legal text sits below the button, never under it */
+      #hero { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      #hero footer {
+        position: relative;
+        padding: 1.8rem 0 1rem;
+      }
+      #hero .footer-copyright { margin-top: 0.7rem; }
+
+      /* the event block was scaled up to compensate for tiny type */
+      .hero-event-block { transform: none; width: auto; }
+
+      /* archive cards */
+      /* date moves below the flyer so it no longer hides the artwork */
+      .arc-card-flyer { aspect-ratio: auto; }
+      .arc-card-img {
+        position: relative;
+        inset: auto;
+        width: calc(100% - 1.4rem);
+        height: auto;
+        aspect-ratio: 1 / 1;
+        margin: 0.7rem 0.7rem 0;
+      }
+      .arc-card-veil { display: none; }
+      .arc-date-panel {
+        position: static;
+        flex-direction: row;
+        align-items: baseline;
+        gap: 0.35rem;
+        min-width: 0;
+        padding: 0.7rem 0.85rem 0.6rem;
+        border: 0;
+        background: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      .arc-date-month,
+      .arc-date-day,
+      .arc-date-year {
+        font-family: var(--font);
+        font-size: 0.75rem;
+        font-weight: 400;
+        line-height: 1.2;
+        letter-spacing: 0.06em;
+        margin: 0;
+        color: #c8a063;
+      }
+      .arc-info-panel { padding: 1rem 0.85rem 1.1rem; }
+      .arc-info-name {
+        white-space: normal;
+        overflow-wrap: break-word;
+        letter-spacing: 0.08em;
+        line-height: 1.2;
+      }
+      .arc-info-location { letter-spacing: 0.04em; line-height: 1.45; text-transform: none; }
+      .arc-info-desc { letter-spacing: 0; line-height: 1.5; }
+      .arc-info-cta,
+      .gr-view-all { letter-spacing: 0.08em; padding: 0.5rem 0 0.3rem; }
+      .gr-counter { letter-spacing: 0.08em; }
+
+      /* contrast */
+      .arc-info-location,
+      .arc-info-desc,
+      .arc-info-cta,
+      .gr-sub,
+      .gr-counter,
+      .gr-view-all,
+      .sound-sub,
+      .concept-trust,
+      .concept-detail,
+      .final-cta-sub,
+      .hero-dresscode-line2,
+      .footer-email,
+      #main > footer .footer-email,
+      .nvo-num,
+      .nvo-footer-text,
+      .nvo-footer-est,
+      #hero .ag-sub,
+      #hero .footer-text,
+      #main > footer .footer-text,
+      .footer-copyright,
+      #main > footer .footer-copyright {
+        color: rgba(237, 232, 225, 0.74);
+      }
+      #home-hero .hero-urgency { color: #d9b57c; }
+    }
+
+    /* age gate on phones held sideways: everything in one column, no overlap */
+    @media (max-width: 1000px) and (max-height: 500px) {
+      #hero { overflow-y: auto; }
+      #hero .ag-logo-wrap {
+        position: relative;
+        top: auto;
+        flex-shrink: 0;
+        align-self: flex-start; /* corner, clear of the model's face */
+        width: auto;
+        margin: 0 0 auto;
+        padding: 0.9rem 0;
+      }
+      #hero .ag-logo { width: 104px; }
+      #hero .ag-heading { margin-bottom: 0.4rem; }
+      #hero .ag-sub { margin-bottom: 0.9rem; }
+      #hero footer { padding: 0.9rem 0 0.7rem; }
+      #hero .footer-text { max-width: 680px; }
+      #hero .footer-copyright { margin-top: 0.3rem; }
+    }
+
+    /* ── music button — phones and tablets: the player opens on tap
+       instead of covering the page ── */
+    #sp-open { display: none; }
+    /* a closed player is out of the tab order */
+    #sp-player {
+      visibility: hidden;
+      transition:
+        opacity    0.62s cubic-bezier(0.16, 1, 0.3, 1),
+        transform  0.62s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0s linear 0.62s;
+    }
+    #sp-player.sp-visible { visibility: visible; transition-delay: 0s; }
+    @media (max-width: 900px), (max-width: 1000px) and (max-height: 500px) {
+      #sp-open.sp-visible {
+        position: fixed;
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        z-index: 299;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid rgba(200, 160, 99, 0.55);
+        border-radius: 50%;
+        background: rgba(18, 15, 12, 0.92);
+        color: #ede8e1;
+        cursor: pointer;
+      }
+      .sp-close { width: 44px; height: 44px; top: -26px; right: -8px; color: #ede8e1; }
+      .sp-close svg { width: 10px; height: 10px; }
+      #main > footer { padding-bottom: 76px; }
+    }
+
   </style>
 </head>
 <body>
@@ -3207,7 +3424,7 @@
           <!-- 01 — Calvin Clarke -->
           <article class="arc-card" role="listitem">
             <div class="arc-card-flyer">
-              <img src="assets/previous/event-1.png" alt="Calvin Clarke at Juanillo Beach Club" class="arc-card-img" draggable="false">
+              <img src="assets/opt/previous/event-1-1080.webp" srcset="assets/opt/previous/event-1-540.webp 540w, assets/opt/previous/event-1-1080.webp 1080w" sizes="45vw" loading="lazy" decoding="async" alt="Calvin Clarke at Juanillo Beach Club" class="arc-card-img" draggable="false">
               <div class="arc-card-veil"></div>
               <div class="arc-date-panel">
                 <span class="arc-date-month">Oct</span>
@@ -3226,7 +3443,7 @@
           <!-- 02 — Tony Guerra -->
           <article class="arc-card" role="listitem">
             <div class="arc-card-flyer">
-              <img src="assets/previous/event-2.png" alt="Tony Guerra in Downtown Punta Cana" class="arc-card-img" draggable="false">
+              <img src="assets/opt/previous/event-2-1080.webp" srcset="assets/opt/previous/event-2-540.webp 540w, assets/opt/previous/event-2-1080.webp 1080w" sizes="45vw" loading="lazy" decoding="async" alt="Tony Guerra in Downtown Punta Cana" class="arc-card-img" draggable="false">
               <div class="arc-card-veil"></div>
               <div class="arc-date-panel">
                 <span class="arc-date-month">May</span>
@@ -3245,7 +3462,7 @@
           <!-- 03 — Hector -->
           <article class="arc-card" role="listitem">
             <div class="arc-card-flyer">
-              <img src="assets/previous/event-3.png" alt="Hector at Jellyfish Beach Club" class="arc-card-img" draggable="false">
+              <img src="assets/opt/previous/event-3-1080.webp" srcset="assets/opt/previous/event-3-540.webp 540w, assets/opt/previous/event-3-1080.webp 1080w" sizes="45vw" loading="lazy" decoding="async" alt="Hector at Jellyfish Beach Club" class="arc-card-img" draggable="false">
               <div class="arc-card-veil"></div>
               <div class="arc-date-panel">
                 <span class="arc-date-month">Nov</span>
@@ -3264,7 +3481,7 @@
           <!-- 04 — Elena Pavla -->
           <article class="arc-card" role="listitem">
             <div class="arc-card-flyer">
-              <img src="assets/previous/event-4.png" alt="Elena Pavla at Imagine The Cave" class="arc-card-img" draggable="false">
+              <img src="assets/opt/previous/event-4-1080.webp" srcset="assets/opt/previous/event-4-540.webp 540w, assets/opt/previous/event-4-1080.webp 1080w" sizes="45vw" loading="lazy" decoding="async" alt="Elena Pavla at Imagine The Cave" class="arc-card-img" draggable="false">
               <div class="arc-card-veil"></div>
               <div class="arc-date-panel">
                 <span class="arc-date-month">Sep</span>
@@ -3283,7 +3500,7 @@
           <!-- 05 — Yaya -->
           <article class="arc-card" role="listitem">
             <div class="arc-card-flyer">
-              <img src="assets/previous/event-5.png" alt="Yaya at Fishing Lodge Cap Cana" class="arc-card-img" draggable="false">
+              <img src="assets/opt/previous/event-5-1080.webp" srcset="assets/opt/previous/event-5-540.webp 540w, assets/opt/previous/event-5-1080.webp 1080w" sizes="45vw" loading="lazy" decoding="async" alt="Yaya at Fishing Lodge Cap Cana" class="arc-card-img" draggable="false">
               <div class="arc-card-veil"></div>
               <div class="arc-date-panel">
                 <span class="arc-date-month">Dec</span>
@@ -3302,7 +3519,7 @@
           <!-- 06 — Victor Porfidio -->
           <article class="arc-card" role="listitem">
             <div class="arc-card-flyer">
-              <img src="assets/previous/event-6.png" alt="Victor Porfidio at Whala Hotels" class="arc-card-img" draggable="false">
+              <img src="assets/opt/previous/event-6-1080.webp" srcset="assets/opt/previous/event-6-540.webp 540w, assets/opt/previous/event-6-1080.webp 1080w" sizes="45vw" loading="lazy" decoding="async" alt="Victor Porfidio at Whala Hotels" class="arc-card-img" draggable="false">
               <div class="arc-card-veil"></div>
               <div class="arc-date-panel">
                 <span class="arc-date-month">Nov</span>
@@ -3341,6 +3558,7 @@
       <div class="sound-embed-wrap">
         <iframe
           data-testid="embed-iframe"
+          title="Verano Desert playlist on Spotify"
           src="https://open.spotify.com/embed/playlist/0Mn3NLhaREmJkJjiU0hHZc?utm_source=generator"
           width="100%"
           height="352"
@@ -3370,7 +3588,7 @@
 
     <!-- FOOTER -->
     <footer>
-      <img src="assets/logos/primary/vd-footer.png" alt="VERANO DESERT® official logo — premium events Punta Cana" class="footer-logo">
+      <img src="assets/opt/logos/vd-footer.webp" width="1000" height="455" loading="lazy" decoding="async" alt="VERANO DESERT® official logo — premium events Punta Cana" class="footer-logo">
       <div class="footer-social">
         <a href="https://www.instagram.com/veranodesert" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -3398,6 +3616,11 @@
   </div>
 
   <!-- ── FLOATING SPOTIFY PLAYER — outside #main, appears after age gate ── -->
+  <button id="sp-open" type="button" aria-label="Open music player" aria-controls="sp-player">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+    </svg>
+  </button>
   <div id="sp-player" role="complementary" aria-label="Verano Desert playlist">
 
     <!-- close bubble floats above top-right, never covers Spotify UI -->
@@ -3412,7 +3635,7 @@
     <div class="sp-iframe-wrap">
       <iframe
         data-testid="embed-iframe"
-        src="https://open.spotify.com/embed/playlist/0Mn3NLhaREmJkJjiU0hHZc?utm_source=generator"
+        title="Verano Desert playlist" data-src="https://open.spotify.com/embed/playlist/0Mn3NLhaREmJkJjiU0hHZc?utm_source=generator"
         width="100%"
         height="80"
         frameborder="0"
@@ -3463,10 +3686,10 @@
             setTimeout(function () { gate.classList.add('gone'); }, 800); /* remove from paint */
             /* show floating player after hero entrance animations settle */
             setTimeout(function () {
-              var sp = document.getElementById('sp-player');
-              if (sp) {
-                sp.classList.add('sp-visible');
-                document.body.classList.add('sp-active');
+              if (isTouchLayout()) {
+                document.getElementById('sp-open').classList.add('sp-visible');
+              } else {
+                openPlayer();
               }
             }, 2200);
           }, 400);
@@ -3484,6 +3707,28 @@
       enterSite();
     });
 
+    /* phones (portrait and landscape) and tablets — same query as the CSS */
+    function isTouchLayout() {
+      return window.matchMedia('(max-width: 900px), (max-width: 1000px) and (max-height: 500px)').matches;
+    }
+
+    /* ── FLOATING SPOTIFY PLAYER — loads Spotify only when it is shown ── */
+    function openPlayer() {
+      var sp = document.getElementById('sp-player');
+      if (!sp) return;
+      var frame = sp.querySelector('iframe');
+      if (frame && !frame.src) frame.src = frame.getAttribute('data-src');
+      document.getElementById('sp-open').classList.remove('sp-visible');
+      sp.classList.remove('sp-closed');
+      sp.classList.add('sp-visible');
+      document.body.classList.add('sp-active');
+    }
+
+    document.getElementById('sp-open').addEventListener('click', function () {
+      openPlayer();
+      document.getElementById('sp-close').focus();
+    });
+
     /* ── FLOATING SPOTIFY PLAYER — close button ── */
     (function () {
       var closeBtn = document.getElementById('sp-close');
@@ -3494,6 +3739,11 @@
         player.classList.remove('sp-visible');
         player.classList.add('sp-closed');
         document.body.classList.remove('sp-active');
+        if (isTouchLayout()) {
+          var openBtn = document.getElementById('sp-open');
+          openBtn.classList.add('sp-visible');
+          openBtn.focus();
+        }
       });
     })();
 
@@ -3685,8 +3935,8 @@
   <!-- ── Age gate blinking effect (3-image frame sequence) ── -->
   <script>
     (function () {
-      var SEMI_URL   = 'assets/hero-images/hero-age-3.png';
-      var CLOSED_URL = 'assets/hero-images/hero-age-2.png';
+      var SEMI_URL   = 'assets/opt/gate/hero-age-3.webp';
+      var CLOSED_URL = 'assets/opt/gate/hero-age-2.webp';
       var MIN_IDLE   = 6000;
       var MAX_IDLE   = 10000;
 
