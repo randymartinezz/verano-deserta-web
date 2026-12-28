@@ -3202,6 +3202,7 @@
     }
 
   </style>
+  <link rel="stylesheet" href="assets/motion/motion.css">
 </head>
 <body>
 
@@ -3309,7 +3310,7 @@
       <ul class="nvo-list">
 
         <li class="nvo-item">
-          <a href="#home-hero" class="nvo-link" data-close>
+          <a href="#home" class="nvo-link" data-close>
             <span class="nvo-num">01</span>
             <span class="nvo-name">Home</span>
           </a>
@@ -3342,7 +3343,9 @@
   <div id="main">
 
     <!-- 1. BRAND HERO — evergreen VERANO DESERT® presentation -->
+    <div id="home">
     <section id="home-hero">
+      <div class="hero-bg" aria-hidden="true"></div>
 
       <div class="hero-quien-logo-wrap hv-elem-1">
         <img src="assets/logos/primary/logo.png" alt="VERANO DESERT®" class="hero-quien-logo" style="filter: brightness(0) invert(1);">
@@ -3363,7 +3366,9 @@
 
       <p class="hero-urgency hv-elem-8">The Next Chapter Is Coming &mdash; Follow @veranodesert</p>
 
+      <div class="hero-veil" aria-hidden="true"></div>
     </section>
+    </div>
 
     <div class="divider"></div>
 
@@ -3400,11 +3405,16 @@
 
     <!-- 3. CONCEPT -->
     <section id="concept">
+      <div class="cx-stage">
+      <div class="cx-frames" aria-hidden="true"></div><!-- event photos, filled by motion.js -->
+      <div class="cx-copy">
       <h2 class="seo-hidden">VERANO DESERT® — Premium Experiences in Punta Cana</h2>
       <p class="concept-label">The Experience</p>
       <p class="concept-text">VERANO DESERT&reg; creates curated nights in Punta Cana.<br><br>International artists.<br>Carefully chosen venues.<br>A community that returns, edition after edition.<br><br>Every experience is designed<br>to be remembered.</p>
       <p class="concept-trust">The Next Chapter.</p>
       <p class="concept-detail">VERANO DESERT&reg; <span></span> Punta Cana <span></span> Dominican Republic</p>
+      </div>
+      </div>
     </section>
 
     <div class="divider"></div>
@@ -3575,6 +3585,7 @@
 
     <!-- 6. FINAL CTA -->
     <section id="final-cta">
+      <div class="fc-bg" aria-hidden="true"></div>
       <p class="final-cta-label">VERANO DESERT&reg;</p>
       <h2 class="final-cta-heading">The Next Chapter.</h2>
       <p class="final-cta-sub">New experiences will be announced on our channels.</p>
@@ -4061,5 +4072,7 @@
     })();
   </script>
 
+  <!-- ── Cinematic scroll — loads GSAP only when motion is allowed ── -->
+  <script src="assets/motion/motion.js" defer></script>
 </body>
 </html>
