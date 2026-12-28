@@ -87,7 +87,7 @@ html.motion body { overflow: visible !important; overflow-x: clip !important; }
   }
   .motion #home-hero {
     position: sticky;
-    top: 0;
+    top: var(--hero-top, 0px); /* negative when the hero is taller than the screen */
     min-height: 100vh;
     min-height: 100svh;
   }
@@ -102,15 +102,21 @@ html.motion body { overflow: visible !important; overflow-x: clip !important; }
     pointer-events: none;
   }
 
-  /* ── the experience: a frame grows until it fills the screen ── */
-  .motion #concept {
+  @media (min-width: 901px) {
+    /* the next panel covers the hero, so this line sits above the music player */
+    .motion #home-hero .hero-urgency { bottom: 8.5rem; }
+  }
+
+  /* ── the experience: a frame grows until it fills the screen ──
+     motion.js adds .flow when enlarged text would not fit the stage */
+  .motion:not(.flow) #concept {
     height: 300vh;
     height: 300svh;
     padding: 0;
     background: #000;
   }
-  .motion #concept::before { display: none; }
-  .motion #concept > .cx-stage {
+  .motion:not(.flow) #concept::before { display: none; }
+  .motion:not(.flow) #concept > .cx-stage {
     position: sticky;
     top: 0;
     height: 100vh;
@@ -120,71 +126,71 @@ html.motion body { overflow: visible !important; overflow-x: clip !important; }
     align-items: center;
     justify-content: center;
   }
-  .motion .cx-frames {
+  .motion:not(.flow) .cx-frames {
     display: block;
     position: absolute;
     inset: 0;
     perspective: 1200px;
   }
-  .motion .cx-frame {
+  .motion:not(.flow) .cx-frame {
     position: absolute;
     overflow: hidden;
     border-radius: 6px;
     background: #16110d;
     will-change: transform;
   }
-  .motion .cx-frame img {
+  .motion:not(.flow) .cx-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
   }
-  .motion .cx-main {
+  .motion:not(.flow) .cx-main {
     inset: 0;
     z-index: 2;
     border-radius: 30px;
     background: #16110d url('../opt/bg/experience.webp') no-repeat center / cover;
   }
-  .motion .cx-main img { will-change: transform; }
-  .motion .cx-shade {
+  .motion:not(.flow) .cx-main img { will-change: transform; }
+  .motion:not(.flow) .cx-shade {
     position: absolute;
     inset: 0;
     z-index: 4;
     background: linear-gradient(to bottom, rgba(12, 7, 4, 0.86), rgba(12, 7, 4, 0.8) 50%, rgba(6, 3, 2, 0.94));
     opacity: 0;
   }
-  .motion .cx-a { left: 5%;  top: 10%; width: 34%; aspect-ratio: 3 / 4; z-index: 1; }
-  .motion .cx-b { right: 4%; top: 16%; width: 28%; aspect-ratio: 1 / 1; z-index: 3; }
-  .motion .cx-c { left: 3%;  top: 68%; width: 30%; aspect-ratio: 1 / 1; z-index: 3; }
-  .motion .cx-d { right: 6%; top: 66%; width: 36%; aspect-ratio: 3 / 4; z-index: 1; }
+  .motion:not(.flow) .cx-a { left: 5%;  top: 10%; width: 34%; aspect-ratio: 3 / 4; z-index: 1; }
+  .motion:not(.flow) .cx-b { right: 4%; top: 16%; width: 28%; aspect-ratio: 1 / 1; z-index: 3; }
+  .motion:not(.flow) .cx-c { left: 3%;  top: 68%; width: 30%; aspect-ratio: 1 / 1; z-index: 3; }
+  .motion:not(.flow) .cx-d { right: 6%; top: 66%; width: 36%; aspect-ratio: 3 / 4; z-index: 1; }
 
-  .motion .cx-copy {
+  .motion:not(.flow) .cx-copy {
     position: relative;
     z-index: 5;
     padding: 0 1.5rem;
   }
-  .motion .concept-text {
+  .motion:not(.flow) .concept-text {
     font-size: clamp(1rem, min(2.1vw + 0.6rem, 2.7svh), 1.75rem);
     line-height: 1.55;
     max-width: 24em;
     color: #ede8e1;
     margin-bottom: min(2.4rem, 4svh);
   }
-  .motion .concept-label { margin-bottom: min(2.2rem, 4svh); }
-  .motion .concept-trust { margin-bottom: min(2.2rem, 3svh); }
-  .motion .concept-label,
-  .motion .concept-trust,
-  .motion .concept-detail { font-size: 0.75rem; letter-spacing: 0.24em; }
-  .motion .concept-label { color: #c8a063; }
-  .motion .concept-trust,
-  .motion .concept-detail { color: rgba(237, 232, 225, 0.78); }
+  .motion:not(.flow) .concept-label { margin-bottom: min(2.2rem, 4svh); }
+  .motion:not(.flow) .concept-trust { margin-bottom: min(2.2rem, 3svh); }
+  .motion:not(.flow) .concept-label,
+  .motion:not(.flow) .concept-trust,
+  .motion:not(.flow) .concept-detail { font-size: 0.75rem; letter-spacing: 0.24em; }
+  .motion:not(.flow) .concept-label { color: #c8a063; }
+  .motion:not(.flow) .concept-trust,
+  .motion:not(.flow) .concept-detail { color: rgba(237, 232, 225, 0.78); }
 }
 
 @media (min-width: 901px) and (min-height: 560px) {
-  .motion .cx-a { left: 7%;  top: 8%;  width: 17%; }
-  .motion .cx-b { right: 9%; top: 12%; width: 15%; }
-  .motion .cx-c { left: 12%; top: 62%; width: 14%; }
-  .motion .cx-d { right: 6%; top: 54%; width: 18%; }
+  .motion:not(.flow) .cx-a { left: 7%;  top: 8%;  width: 17%; }
+  .motion:not(.flow) .cx-b { right: 9%; top: 12%; width: 15%; }
+  .motion:not(.flow) .cx-c { left: 12%; top: 62%; width: 14%; }
+  .motion:not(.flow) .cx-d { right: 6%; top: 54%; width: 18%; }
 }
 
 /* ── past experiences on phones: full-width cards that stack ──

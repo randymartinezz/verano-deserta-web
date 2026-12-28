@@ -9,6 +9,7 @@
   var base = document.currentScript.src.replace(/motion\.js.*$/, '');
 
   if (window.matchMedia(REDUCED).matches) return;
+  if (navigator.connection && navigator.connection.saveData) return;
   if (!window.CSS || !CSS.supports('overflow', 'clip') || !CSS.supports('translate', '0 1px')) return;
 
   load('vendor/gsap.min.js', function () {
@@ -52,20 +53,26 @@
       if (!c.ok) return;
       root.classList.add('motion');
 
-      if (c.pin) { hero(c); experience(c); }
+      if (c.pin) {
+        measureHero();
+        window.addEventListener('resize', measureHero);
+        hero();
+        if ($('.cx-copy').offsetHeight > window.innerHeight * 0.96) root.classList.add('flow');
+        else experience(c);
+      }
       gallery();
       editions(c);
       sound();
       nextChapter(c);
 
       return function () {
-        root.classList.remove('motion');
+        window.removeEventListener('resize', measureHero);
+        root.classList.remove('motion', 'flow');
         $('#events').classList.remove('stack');
       };
     });
 
-    /* the last photos and fonts can move the page */
-    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+    keepPlace();
   }
 
   /* timeline tied to the scroll position */
@@ -240,6 +247,48 @@
     return y;
   }
 
+  /* a hero taller than the screen scrolls to its end before it stays in place */
+  function measureHero() {
+    var el = $('#home-hero');
+    el.style.setProperty('--hero-top', Math.min(0, window.innerHeight - el.offsetHeight) + 'px');
+  }
+
+  /* The page gets longer after it loads, so the browser would restore the wrong
+     position on back, reload and #links. Save and restore it here instead. */
+  function keepPlace() {
+    var KEY = 'vd-scroll';
+    var nav = performance.getEntriesByType('navigation')[0];
+    var returning = nav && (nav.type === 'reload' || nav.type === 'back_forward');
+    var saved = null;
+    try { saved = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {}
+
+    function restore() {
+      ScrollTrigger.refresh();
+      if ($('#main').classList.contains('visible')) return; /* the visitor is already browsing */
+      var target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (returning && saved !== null) window.scrollTo({ top: +saved, behavior: 'instant' });
+      else if (target) target.scrollIntoView({ behavior: 'instant' });
+    }
+
+    function finish() {
+      restore();
+      history.scrollRestoration = 'auto';
+    }
+
+    restore();
+    if (document.readyState === 'complete') finish();
+    else window.addEventListener('load', function () { setTimeout(finish, 0); });
+
+    window.addEventListener('pagehide', function () {
+      if (!root.classList.contains('motion')) return;
+      history.scrollRestoration = 'manual';
+      try { sessionStorage.setItem(KEY, Math.round(window.scrollY)); } catch (e) {}
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) history.scrollRestoration = 'auto';
+    });
+  }
+
   /* the frames reuse the event photos the gallery has already loaded */
   function buildFrames() {
     var box = $('.cx-frames');
@@ -280,8 +329,12 @@
     });
   }
 
-  /* keyboard users: bring a covered card back when a link inside it gets focus */
+  /* keyboard users: bring a covered panel back when something inside it gets focus */
   function keepFocusVisible() {
+    $('#home-hero').addEventListener('focusin', function (e) {
+      if (!root.classList.contains('motion') || !e.target.matches(':focus-visible')) return;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
     $$('.arc-card').forEach(function (card) {
       card.addEventListener('focusin', function (e) {
         if (!$('#events').classList.contains('stack')) return;
