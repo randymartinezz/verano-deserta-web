@@ -16,31 +16,13 @@
   <link rel="preload" as="image" href="assets/site/media/recap-poster.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/site/montserrat.woff2" crossorigin>
   <script>
-    /* before first paint: skip the age gate already answered in this visit, and
-       choose the scroll layout so the page never changes height after loading */
-    (function (root) {
-      try { if (sessionStorage.getItem('vd-age') === 'ok') root.classList.add('entered'); } catch (e) {}
-      var save = navigator.connection && navigator.connection.saveData;
-      if (!save && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
-          window.CSS && CSS.supports('overflow', 'clip') && CSS.supports('translate', '0 1px')) {
-        root.classList.add('motion');
-      }
-    })(document.documentElement);
+    /* before first paint: skip the age gate already answered in this visit */
+    try { if (sessionStorage.getItem('vd-age') === 'ok') document.documentElement.classList.add('entered'); } catch (e) {}
   </script>
   <link rel="stylesheet" href="assets/site/site.css">
-  <link rel="stylesheet" href="assets/motion/motion.css">
   <script src="assets/site/site.js" defer></script>
-  <script src="assets/motion/motion.js" defer onerror="document.documentElement.classList.remove('motion')"></script>
 </head>
 <body>
-
-  <!--
-    CÓMO CAMBIAR EL MATERIAL PROVISIONAL
-    Cada hueco es un <div class="slot" data-tag="…">. Al llegar el material:
-    1. Pon dentro un <picture>, un <img> o un <video class="slot-video"> (como el del hero).
-    2. Borra data-tag: la etiqueta "Provisional" y el fondo de relleno desaparecen.
-    El logo es un solo archivo: assets/site/logo-white.webp
-  -->
 
   <!-- ── AGE GATE ── -->
   <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
@@ -64,29 +46,25 @@
       <nav aria-label="Secciones">
         <ol lang="en">
           <li><a href="#home">Home</a></li>
-          <li><a href="#philosophy">The Philosophy</a></li>
-          <li><a href="#legacy">The Legacy</a></li>
-          <li><a href="#partners">Partnerships</a></li>
-          <li><a href="#objects">The Objects</a></li>
-          <li><a href="#future">The Future</a></li>
         </ol>
       </nav>
-      <a class="menu-mail" href="mailto:management@veranodesert.com">management@veranodesert.com</a>
+      <ul class="menu-links">
+        <li><a href="https://www.instagram.com/veranodesert" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="mailto:management@veranodesert.com">management@veranodesert.com</a></li>
+      </ul>
     </dialog>
 
     <main>
 
       <!-- ── 01 HERO ── -->
       <section id="home" aria-label="VERANO DESERT®">
-        <span class="hero-sight" aria-hidden="true"></span><!-- on screen while any of the hero is uncovered -->
         <div class="hero">
-          <div class="slot hero-media">
+          <div class="hero-media">
             <img src="assets/site/media/recap-poster.webp" width="1280" height="720" alt="Asistentes con máscaras en una fiesta de VERANO DESERT®" fetchpriority="high">
-            <video class="slot-video" id="hero-video" muted loop playsinline preload="none" aria-label="Video recap de la última fiesta de VERANO DESERT®"
+            <video id="hero-video" muted loop playsinline preload="none" aria-label="Video recap de la última fiesta de VERANO DESERT®"
                    data-phone="assets/site/media/recap-960.mp4" data-wide="assets/site/media/recap-1280.mp4"></video>
           </div>
           <div class="hero-shade" aria-hidden="true"></div>
-          <div class="veil" aria-hidden="true"></div>
           <div class="hero-in">
             <div class="hero-brand">
               <h1 class="hero-mark"><img src="assets/site/logo-white.webp" width="892" height="432" alt="VERANO DESERT®"></h1>
@@ -100,137 +78,7 @@
         </div>
       </section>
 
-      <!-- ── 02 THE PHILOSOPHY ── -->
-      <section id="philosophy">
-        <div class="ph-stage">
-          <h2 class="ph-title display" lang="en"><span>More than</span> <span>a party.</span></h2>
-          <div class="ph-scenes">
-            <article class="ph-scene">
-              <div class="slot" data-tag="fotograma del video, a la espera de la foto"><img src="assets/site/media/still-music.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" style="object-position: 38% 50%"></div>
-              <div class="ph-copy"><h3 class="display" lang="en">Music</h3><p>Sonido y artistas elegidos para cada noche.</p></div>
-            </article>
-            <article class="ph-scene">
-              <div class="slot" data-tag="fotograma del video, a la espera de la foto"><img src="assets/site/media/still-culture.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" style="object-position: 50% 50%"></div>
-              <div class="ph-copy"><h3 class="display" lang="en">Culture</h3><p>Una noche nacida en Punta Cana.</p></div>
-            </article>
-            <article class="ph-scene">
-              <div class="slot" data-tag="fotograma del video, a la espera de la foto"><img src="assets/site/media/still-people.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" style="object-position: 38% 50%"></div>
-              <div class="ph-copy"><h3 class="display" lang="en">People</h3><p>La gente es la mitad de la noche.</p></div>
-            </article>
-            <article class="ph-scene">
-              <div class="slot" data-tag="fotograma del video, a la espera de la foto"><img src="assets/site/media/still-experience.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" style="object-position: 62% 50%"></div>
-              <div class="ph-copy"><h3 class="display" lang="en">Experience</h3><p>Todo se piensa para que lo recuerdes.</p></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── 03 THE LEGACY ── -->
-      <section id="legacy">
-        <div class="lg-stage">
-          <h2 class="lg-title display" lang="en"><span>Editions.</span> <span>Countless memories.</span></h2>
-          <div class="lg-window" tabindex="0" role="group" aria-label="Ediciones, desliza hacia los lados">
-            <ul class="lg-track">
-              <li class="lg-card"><div class="slot light-ember" data-tag="Foto de la edición"></div><h3>Artista</h3><p>Lugar y fecha por consolidar</p></li>
-              <li class="lg-card"><div class="slot light-dusk" data-tag="Foto de la edición"></div><h3>Artista</h3><p>Lugar y fecha por consolidar</p></li>
-              <li class="lg-card"><div class="slot light-rose" data-tag="Foto de la edición"></div><h3>Artista</h3><p>Lugar y fecha por consolidar</p></li>
-              <li class="lg-card"><div class="slot light-sun" data-tag="Foto de la edición"></div><h3>Artista</h3><p>Lugar y fecha por consolidar</p></li>
-              <li class="lg-card"><div class="slot light-ember" data-tag="Foto de la edición"></div><h3>Artista</h3><p>Lugar y fecha por consolidar</p></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── 04 PARTNERSHIPS ── -->
-      <section id="partners">
-        <h2 class="pt-title display" lang="en"><span>Become part of</span> <span>the experience.</span></h2>
-        <p class="pt-lead">Llevamos marcas al centro de la noche. Revisa los datos y cuéntanos qué quieres crear.</p>
-        <dl class="pt-metrics">
-          <div><dt>Eventos realizados</dt><dd>Por consolidar</dd></div>
-          <div><dt>Tickets vendidos</dt><dd>Por consolidar</dd></div>
-          <div><dt>Asistentes acumulados</dt><dd>Por consolidar</dd></div>
-          <div><dt>Alcance digital</dt><dd>Por consolidar</dd></div>
-          <div><dt>Perfil de audiencia</dt><dd>Por consolidar</dd></div>
-          <div><dt>Artistas internacionales</dt><dd>Por consolidar</dd></div>
-          <div><dt>Ediciones destacadas</dt><dd>Por consolidar</dd></div>
-          <div><dt>Colaboraciones</dt><dd>Por consolidar</dd></div>
-        </dl>
-        <div class="pt-apply">
-          <h3>Aplica como marca</h3>
-          <!-- PROVISIONAL: no envía nada hasta conectar la función del servidor (correo y CRM) -->
-          <form id="apply">
-            <p class="form-note" role="status">Provisional: este formulario todavía no envía nada.</p>
-            <label>Marca <input name="company" autocomplete="organization" required maxlength="120"></label>
-            <label>Tu nombre <input name="name" autocomplete="name" required maxlength="120"></label>
-            <label>Correo <input name="email" type="email" autocomplete="email" required maxlength="160"></label>
-            <label>Teléfono (opcional) <input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
-            <label class="wide">¿Qué te gustaría crear? <textarea name="message" rows="4" maxlength="2000"></textarea></label>
-            <button class="btn" type="submit">Aplicar</button>
-          </form>
-        </div>
-      </section>
-
-      <!-- ── 05 THE OBJECTS ── -->
-      <section id="objects">
-        <div class="ob-stage">
-          <h2 class="ob-title display" lang="en"><span>We are</span> <span>experience.</span></h2>
-          <div class="ob-cap" aria-hidden="true">
-            <!-- silueta de relleno; se cambia por la foto o el render de la gorra -->
-            <svg viewBox="0 0 600 420">
-              <defs>
-                <linearGradient id="cap-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4a3c"/><stop offset=".35" stop-color="#2a221c"/><stop offset="1" stop-color="#120e0c"/></linearGradient>
-                <linearGradient id="cap-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3b2e"/><stop offset=".3" stop-color="#1d1713"/><stop offset="1" stop-color="#0c0a09"/></linearGradient>
-                <pattern id="cap-m" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.500" cy="4.500" r="2.300" fill="#09080a"/></pattern>
-              </defs>
-              <path d="M92 292C84 150 180 52 300 52s216 98 208 240z" fill="#2b231d"/>
-              <path d="M92 292C84 150 180 52 300 52s216 98 208 240z" fill="url(#cap-m)" opacity=".75"/>
-              <path d="M150 296C138 170 196 56 300 54c104 2 162 116 150 242-96-20-204-20-300 0z" fill="url(#cap-a)"/>
-              <path d="M300 54v226" stroke="#0d0a08" stroke-width="2" opacity=".6"/>
-              <ellipse cx="300" cy="53" rx="17" ry="7" fill="#4a3d32"/>
-              <rect x="205" y="140" width="190" height="104" rx="10" fill="#09080a" stroke="#6a5642" stroke-width="1.500"/>
-              <image href="assets/site/logo-white.webp" x="225" y="155" width="150" height="73"/>
-              <path d="M84 296c70-34 362-34 432 0 34 18 50 52 38 72-60-42-448-42-508 0-12-20 4-54 38-72z" fill="url(#cap-b)"/>
-              <path d="M84 296c70-34 362-34 432 0" fill="none" stroke="#7d6650" stroke-width="1.500" opacity=".7"/>
-              <path d="M70 322c80-34 380-34 460 0M60 340c84-34 396-34 480 0" fill="none" stroke="#5a4838" stroke-width="1" stroke-dasharray="5 4" opacity=".6"/>
-            </svg>
-          </div>
-          <p class="ob-tag">Provisional: silueta de relleno, faltan el diseño y las fotos de la gorra</p>
-          <ul class="ob-beats">
-            <li>Acabado tipo suede</li>
-            <li>Parche negro</li>
-            <li>Logo blanco <span class="nw">VERANO DESERT®</span></li>
-          </ul>
-          <p class="ob-buy">La gorra oficial. Precio y fecha por consolidar.</p>
-        </div>
-      </section>
-
-      <!-- ── 06 THE FUTURE ── -->
-      <section id="future">
-        <div class="fu-stage">
-          <div class="fu-sun" aria-hidden="true"></div>
-          <div class="fu-dunes" aria-hidden="true"></div>
-          <div class="fu-in">
-            <h2 class="fu-title display" lang="en"><span>The next</span> <span>chapter.</span></h2>
-            <p>Las próximas experiencias se anuncian en nuestros canales.</p>
-            <a class="btn" href="https://www.instagram.com/veranodesert" target="_blank" rel="noopener">Seguir en Instagram</a>
-          </div>
-        </div>
-      </section>
-
     </main>
-
-    <footer id="footer">
-      <img class="ft-logo" src="assets/site/logo-white.webp" width="892" height="432" loading="lazy" alt="VERANO DESERT®">
-      <ul class="ft-links">
-        <li><a href="https://www.instagram.com/veranodesert" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a href="https://www.threads.net/@veranodesert" target="_blank" rel="noopener">Threads</a></li>
-        <li><a href="https://www.facebook.com/veranodesert" target="_blank" rel="noopener">Facebook</a></li>
-        <li><a href="https://open.spotify.com/playlist/0Mn3NLhaREmJkJjiU0hHZc" target="_blank" rel="noopener">Spotify</a></li>
-      </ul>
-      <a class="ft-mail" href="mailto:management@veranodesert.com">management@veranodesert.com</a>
-      <p class="ft-legal">Admisión reservada y sujeta a aprobación. Punta Cana, República Dominicana.</p>
-      <p class="ft-legal">© 2026 VERANO DESERT®. Todos los derechos reservados.</p>
-    </footer>
 
   </div>
 </body>

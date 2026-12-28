@@ -1,5 +1,4 @@
-/* VERANO DESERT® — homepage. Mobile first; complete and readable without motion.
-   Scroll layouts live in assets/motion/motion.css, under html.motion. */
+/* VERANO DESERT® — homepage. Mobile first. */
 
 @font-face {
   font-family: 'Montserrat';
@@ -10,11 +9,8 @@
 
 :root {
   --night: #09080a;
-  --earth: #17100b;
   --cream: #e8e2d9;
-  --soft: rgba(232, 226, 217, 0.76);
   --gold: #d0a565;
-  --line: rgba(232, 226, 217, 0.18);
   --pad: clamp(1.25rem, 5vw, 5rem);
   --font: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
@@ -35,18 +31,8 @@ img, svg, video { display: block; max-width: 100%; }
 a { color: inherit; }
 ul, ol { list-style: none; }
 button, input, textarea { font: inherit; color: inherit; }
-section { position: relative; overflow-x: clip; }
-.nw { white-space: nowrap; }
 #site:focus { outline: none; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-
-.display {
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 0.94;
-  letter-spacing: -0.02em;
-}
-.display > span { display: block; }
 
 .btn {
   display: inline-block;
@@ -65,39 +51,6 @@ section { position: relative; overflow-x: clip; }
 }
 .btn:hover { background: var(--gold); }
 
-/* ── media slots: a lit scene stands in until the new material arrives ── */
-.slot { position: relative; overflow: hidden; background: #1a110b; }
-.slot > picture, .slot > img, .slot > video, .slot > picture > img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-}
-.slot[data-tag]::before { content: ''; position: absolute; inset: 0; }
-.slot[data-tag]::after {
-  content: 'Provisional: ' attr(data-tag);
-  position: absolute;
-  left: 1rem; bottom: 1rem;
-  max-width: calc(100% - 2rem);
-  padding: 0.3rem 0.6rem;
-  border-radius: 4px;
-  background: rgba(9, 8, 10, 0.78);
-  font-size: 0.75rem;
-  line-height: 1.4;
-  color: var(--cream);
-}
-.light-ember[data-tag]::before { background:
-  radial-gradient(60% 34% at 68% 66%, rgba(255, 96, 36, 0.75), transparent 72%),
-  radial-gradient(90% 50% at 20% 92%, rgba(150, 26, 12, 0.8), transparent 75%),
-  linear-gradient(#0c0809, #2a0f0a 60%, #0a0607); }
-.light-dusk[data-tag]::before { background:
-  radial-gradient(80% 26% at 50% 62%, rgba(236, 170, 96, 0.8), transparent 75%),
-  linear-gradient(#14141f, #4a2a26 52%, #a45a30 62%, #140b08 63%, #0a0605); }
-.light-rose[data-tag]::before { background:
-  radial-gradient(46% 60% at 26% 40%, rgba(210, 70, 62, 0.7), transparent 74%),
-  radial-gradient(50% 56% at 84% 62%, rgba(224, 150, 90, 0.55), transparent 72%),
-  linear-gradient(#120a0c, #260e10); }
-.light-sun[data-tag]::before { background:
-  radial-gradient(34vmin 34vmin at 50% 46%, #ffe2ae 0 26%, rgba(255, 170, 80, 0.75) 40%, transparent 100%),
-  linear-gradient(#241009, #7a3315 58%, #150a06); }
-
 /* ── age gate ── */
 #gate {
   position: fixed; inset: 0; z-index: 50;
@@ -110,8 +63,7 @@ section { position: relative; overflow-x: clip; }
 .entered #gate { opacity: 0; visibility: hidden; }
 .gate-glow { position: absolute; inset: 0; background: radial-gradient(70% 40% at 50% 100%, rgba(214, 92, 34, 0.5), transparent 75%); }
 .gate-in { position: relative; padding: 2rem var(--pad); }
-.gate-logo { width: min(64vw, 340px, 60vh); height: auto; margin: 0 auto; transition: transform 0.75s cubic-bezier(0.5, 0, 0.8, 0.4); }
-.motion.entered .gate-logo { transform: scale(1.7); }
+.gate-logo { width: min(64vw, 340px, 60vh); height: auto; margin: 0 auto; }
 .gate-title { margin: 2.6rem auto 1.6rem; font-size: 1.05rem; font-weight: 500; max-width: 20em; }
 
 /* ── navigation ── */
@@ -144,157 +96,52 @@ section { position: relative; overflow-x: clip; }
   letter-spacing: -0.02em; text-transform: uppercase; text-decoration: none;
 }
 #menu ol a:hover { color: var(--gold); }
-.menu-mail, .ft-mail { display: inline-block; padding: 0.6rem 0; }
+.menu-links a { display: inline-block; padding: 0.6rem 0; }
 
-/* ── 01 hero ── */
+/* ── 01 hero ──
+   upright screens: the video keeps its own horizontal shape, edge to edge under
+   the header, with the brand right below it and nothing on top of it */
 .hero {
-  position: relative;
-  height: 100vh; height: 100svh; min-height: 320px;
-  overflow: hidden;
-  display: grid; place-items: center;
-  background: var(--night);
+  --bar: calc(4.1rem + env(safe-area-inset-top));
+  display: flex; flex-direction: column;
+  min-height: 100vh; min-height: 100svh;
+  padding-top: var(--bar);
 }
-.hero-sight { position: absolute; top: 0; left: 0; width: 1px; height: 100%; pointer-events: none; }
-.hero-media, .hero-shade, .veil { position: absolute; inset: 0; }
-/* the video is the protagonist: on wide screens it fills them and only its lower edge is darkened, for the logo */
-.hero-shade { background: linear-gradient(transparent 52%, rgba(9, 8, 10, 0.68) 76%, rgba(9, 8, 10, 0.9)); }
-.slot-video { opacity: 0; transition: opacity 0.4s; }
-.slot-video.on { opacity: 1; }
+.hero-media { position: relative; flex: none; aspect-ratio: 16 / 9; overflow: hidden; }
+.hero-media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#hero-video { opacity: 0; transition: opacity 0.4s; }
+#hero-video.on { opacity: 1; }
+.hero-shade { display: none; }
 .hero-in {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  display: flex; flex-direction: column; align-items: center; gap: 1rem;
-  padding: 0 var(--pad) calc(1rem + env(safe-area-inset-bottom));
-  text-align: center;
+  flex: 1;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+  padding: clamp(1.75rem, 6svh, 3.5rem) var(--pad) calc(1.5rem + env(safe-area-inset-bottom));
 }
-.hero-mark img { width: min(58vw, 300px, 44vh); height: auto; margin: 0 auto; }
-.hero-place { margin-top: 1rem; font-size: 0.95rem; font-weight: 600; }
+/* the logo spans the page, or the room left between the video and the buttons */
+.hero-mark img { width: min(100%, max(150px, (100vh - 56.25vw - 17rem) * 2)); width: min(100%, max(150px, (100svh - 56.25vw - 17rem) * 2)); height: auto; }
+.hero-place { margin-top: 1.25rem; font-size: clamp(0.92rem, 4.6vw, 1.05rem); font-weight: 600; }
 .hero-controls { display: flex; gap: 0.6rem; }
 .hero-controls button {
-  min-height: 44px; padding: 0 1.1rem; min-width: 7.2rem;
+  min-height: 48px; padding: 0 1.2rem; min-width: 7.4rem;
   border: 1px solid rgba(232, 226, 217, 0.6); border-radius: 999px;
   background: rgba(9, 8, 10, 0.45); cursor: pointer;
-  font-size: 0.875rem; font-weight: 600;
+  font-size: 0.9rem; font-weight: 600;
 }
 .hero-controls button:hover { background: var(--cream); color: var(--night); }
-.veil { background: #000; opacity: 0; pointer-events: none; }
 
-@media (max-height: 520px) {
-  .hero-in { flex-direction: row; justify-content: space-between; align-items: flex-end; text-align: left; }
-  .hero-mark img { width: 34vh; margin: 0; }
-}
-
-/* upright screens: the video keeps its own horizontal shape, edge to edge
-   under the header, and nothing sits on top of it */
-@media (max-aspect-ratio: 1/1) {
-  .hero {
-    display: flex; flex-direction: column;
-    height: auto; min-height: 100vh; min-height: 100svh;
-    padding-top: calc(3.7rem + env(safe-area-inset-top));
-  }
-  .hero-media { position: relative; inset: auto; flex: none; width: 100%; aspect-ratio: 16 / 9; }
-  .hero-shade, .veil { display: none; }
+/* wide screens: the video fills them; only its lower edge is darkened, for the logo */
+@media (min-aspect-ratio: 1001/1000) {
+  .hero { position: relative; height: 100vh; height: 100svh; min-height: 320px; padding: 0; overflow: hidden; }
+  .hero-media, .hero-shade { position: absolute; inset: 0; aspect-ratio: auto; }
+  .hero-shade { display: block; background: linear-gradient(transparent 52%, rgba(9, 8, 10, 0.68) 76%, rgba(9, 8, 10, 0.9)); }
   .hero-in {
-    position: static; flex: 1;
-    flex-direction: column; justify-content: flex-start; align-items: center; text-align: center;
-    padding-top: 1.25rem; padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+    position: absolute; inset: auto 0 0;
+    flex-direction: row; align-items: flex-end;
+    padding: 0 var(--pad) clamp(1rem, 4.5vh, 2.5rem);
   }
-  .hero-controls { order: -1; }
-  .hero-brand { margin: auto 0; padding: 1.5rem 0; }
-  /* as large as the room left under the video and the buttons allows */
-  .hero-mark img { width: min(78vw, 520px, max(110px, (100vh - 56.25vw - 15.5rem) * 2)); width: min(78vw, 520px, max(110px, (100svh - 56.25vw - 15.5rem) * 2)); margin: 0 auto; }
-}
-
-/* ── 02 philosophy ── */
-#philosophy { background: var(--night); }
-.ph-title { padding: 7rem var(--pad) 4rem; font-size: clamp(2.6rem, 13.5vw, 13rem); }
-.ph-title span + span { text-align: right; }
-.ph-scene { position: relative; min-height: 90vh; min-height: 90svh; display: flex; align-items: flex-end; overflow: hidden; }
-.ph-scene > .slot { position: absolute; inset: 0; }
-.ph-scene > .slot[data-tag]::after { bottom: auto; top: calc(5rem + env(safe-area-inset-top)); }
-.ph-copy { position: relative; width: 100%; padding: 6rem var(--pad) 3rem; background: linear-gradient(transparent, rgba(9, 8, 10, 0.72) 45%, rgba(9, 8, 10, 0.92)); }
-.ph-copy h3 { font-size: clamp(2.4rem, 13vw, 12rem); margin-left: -0.04em; }
-.ph-copy p { margin-top: 1rem; font-size: 1.125rem; font-weight: 500; max-width: 24em; }
-
-/* ── 03 legacy ── */
-#legacy { background: var(--earth); padding: 6rem 0; }
-.lg-title { padding: 0 var(--pad); font-size: clamp(2.2rem, 10.5vw, 7.5rem); }
-.lg-window { margin-top: 2.5rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--pad); scrollbar-width: none; }
-.lg-window::-webkit-scrollbar { display: none; }
-.lg-track { display: flex; gap: 1rem; width: max-content; padding: 0 var(--pad) 0.5rem; }
-.lg-card { width: min(76vw, 380px); scroll-snap-align: start; }
-.lg-card .slot { aspect-ratio: 4 / 5; border-radius: 6px; }
-.lg-card h3 { margin-top: 1rem; font-size: 1.35rem; font-weight: 700; }
-.lg-card p { color: var(--soft); }
-
-/* ── 04 partners ── */
-#partners { background: #241810; padding: 7rem var(--pad) 6rem; }
-.pt-title { font-size: clamp(1.9rem, 8.6vw, 7.5rem); }
-.pt-lead { margin: 1.8rem 0 3.5rem; font-size: 1.125rem; max-width: 32em; }
-.pt-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; }
-.pt-metrics > div { border-top: 1px solid var(--line); padding: 1rem 0 2rem; }
-.pt-metrics dt { font-weight: 700; line-height: 1.3; overflow-wrap: break-word; }
-.pt-metrics dd { margin-top: 0.4rem; color: var(--gold); font-size: 0.95rem; }
-.pt-apply { margin-top: 3rem; }
-.pt-apply h3 { font-size: clamp(1.6rem, 5vw, 2.8rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
-#apply { margin-top: 1.8rem; display: grid; gap: 1.2rem; }
-#apply label { display: block; font-weight: 600; font-size: 0.95rem; }
-#apply input, #apply textarea {
-  display: block; width: 100%; margin-top: 0.45rem; padding: 0.8rem 0.9rem;
-  min-height: 50px; border: 1px solid rgba(232, 226, 217, 0.5); border-radius: 6px;
-  background: rgba(9, 8, 10, 0.35); font-weight: 400; font-size: 1rem; resize: vertical;
-}
-#apply .btn { justify-self: start; }
-.form-note { color: var(--gold); }
-
-/* ── 05 objects ── */
-#objects { background: var(--night); }
-.ob-stage { padding: 7rem var(--pad) 5rem; background: radial-gradient(60% 40% at 50% 42%, rgba(176, 122, 66, 0.42), transparent 75%); }
-.ob-title { font-size: clamp(2.4rem, 12vw, 9.5rem); }
-.ob-cap { margin: 2rem auto; width: min(100%, 620px); }
-.ob-cap svg { width: 100%; height: auto; }
-.ob-tag { font-size: 0.75rem; color: var(--soft); }
-.ob-beats { margin: 2rem 0; font-size: clamp(1.4rem, 5vw, 2.4rem); font-weight: 700; line-height: 1.25; }
-.ob-beats li { padding: 0.7rem 0; border-top: 1px solid var(--line); }
-
-/* ── 06 future ── */
-#future { background: #0d0706; }
-.fu-stage { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; display: grid; align-items: start; background: linear-gradient(#0d0706, #3a160c 55%, #a8501f 82%, #d98a42); }
-.fu-in { position: relative; padding: 7rem var(--pad) 45vh; }
-.fu-title { font-size: clamp(2.9rem, 15vw, 13rem); }
-.fu-in p { margin: 1.6rem 0; font-size: 1.125rem; font-weight: 500; max-width: 22em; }
-.fu-sun { position: absolute; left: 50%; bottom: 12%; width: min(62vw, 46vh); aspect-ratio: 1; margin-left: calc(min(62vw, 46vh) / -2); border-radius: 50%; background: #ffd9a0; box-shadow: 0 0 120px 30px rgba(255, 180, 96, 0.55); }
-/* the horizon: a silhouette with the zigzag of the brand mark */
-.fu-dunes { position: absolute; left: 0; right: 0; bottom: 0; --h: clamp(64px, 8vw, 120px); }
-.fu-dunes::before {
-  content: ''; display: block; height: var(--h); background: #1c0d07;
-  -webkit-mask: var(--zig) center / auto 100% repeat-x; mask: var(--zig) center / auto 100% repeat-x;
-  --zig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='44' viewBox='0 0 70 44'%3E%3Cpath d='M0 44V0h12l23 38L58 0h12v44z'/%3E%3C/svg%3E");
-}
-.fu-dunes::after { content: ''; display: block; height: 7vh; margin-top: -1px; background: #1c0d07; }
-
-/* ── footer ── */
-#footer { position: relative; background: #1c0d07; padding: 4rem var(--pad) calc(3rem + env(safe-area-inset-bottom)); }
-.ft-logo { width: 170px; height: auto; }
-.ft-links { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin: 2.4rem 0 0.6rem; }
-.ft-links a { display: inline-block; padding: 0.6rem 0; font-weight: 700; }
-.ft-legal { margin-top: 0.8rem; font-size: 0.85rem; color: var(--soft); }
-
-/* ── tablet and desktop ── */
-@media (min-width: 768px) {
-  .pt-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 2rem; }
-  #apply { grid-template-columns: 1fr 1fr; }
-  #apply .wide, .form-note { grid-column: 1 / -1; }
-  .ob-beats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; font-size: 1.4rem; }
+  .hero-mark img { width: min(30vw, 480px, 60vh); }
+  .hero-place { margin-top: 1rem; }
 }
 @media (min-width: 1024px) {
   .nav-mark img { width: 120px; }
-  .pt-apply { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; margin-top: 5rem; }
-  #apply { margin-top: 0; }
-  .fu-in { padding-top: 8rem; }
-  .fu-title { font-size: min(11vw, 22vh); }
-  .fu-sun { left: 80%; width: min(30vw, 52vh); margin-left: calc(min(30vw, 52vh) / -2); }
-}
-@media (min-width: 1024px) and (min-aspect-ratio: 1001/1000) {
-  .hero-in { flex-direction: row; justify-content: space-between; align-items: flex-end; text-align: left; padding-bottom: 2.5rem; }
-  .hero-mark img { width: min(30vw, 480px, 60vh); margin: 0; }
 }
