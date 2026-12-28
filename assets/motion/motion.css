@@ -45,6 +45,16 @@
   .motion .fu-in { padding-bottom: 0; }
 }
 
+/* upright screens: the video goes on into chapter 02. The hero stays pinned a
+   while longer and shows through, with the title above and below the video. */
+@media (max-aspect-ratio: 1/1) and (min-height: 560px) {
+  .motion #home { height: 350vh; height: 350svh; }
+  .motion .hero { height: 100vh; height: 100svh; min-height: 0; }
+  .motion .hero-sight { height: 240vh; height: 240svh; }
+  .motion #philosophy { margin-top: -220vh; margin-top: -220svh; background: none; pointer-events: none; }
+  .motion .ph-title { gap: calc(56.25vw + 1.6rem); }
+}
+
 /* 03 on large screens: vertical scroll moves the editions sideways */
 @media (min-width: 901px) and (min-height: 560px) {
   .motion #legacy { height: 320vh; height: 320svh; padding: 0; }

@@ -28,12 +28,13 @@
     mm.add({
       ok: '(prefers-reduced-motion: no-preference)',
       pin: '(min-height: 560px)',
-      wide: '(min-width: 901px)'
+      wide: '(min-width: 901px)',
+      upright: '(max-aspect-ratio: 1/1)'
     }, function (ctx) {
       var c = ctx.conditions;
       root.classList.toggle('motion', c.ok);
       if (!c.ok) return;
-      if (c.pin) { hero(); philosophy(c); objects(c); future(); }
+      if (c.pin) { hero(c); philosophy(c); objects(c); future(); }
       legacy(c);
       partners();
     });
@@ -49,13 +50,30 @@
 
   /* 01: the logo leaves and the video plays alone, closer and closer,
          until the next chapter covers it */
-  function hero() {
+  function hero(c) {
+    if (c.upright) { heroUpright(); return; }
     scrub('#home', 'top top', 'bottom bottom')
       .fromTo('.hero-media', { scale: 1 }, { scale: 1.3, duration: 1.7 }, 0)
       .fromTo('.hero-brand', { yPercent: 0, scale: 1 }, { yPercent: -70, scale: 1.15, duration: 0.45 }, 0)
       .fromTo('.hero-brand', { opacity: 1 }, { opacity: 0, duration: 0.25 }, 0.2)
       .fromTo('.hero-shade', { opacity: 1 }, { opacity: 0, duration: 0.3 }, 0.2)
       .fromTo('.hero .veil', { opacity: 0 }, { opacity: 0.75, duration: 0.9 }, 0.8);
+  }
+
+  /* 01 on phones: the horizontal video travels to the middle of the screen and
+         stays there, playing, until the first scene of chapter 02 opens over it */
+  function heroUpright() {
+    var film = document.querySelector('.hero-media');
+    scrub('#home', 'top top', function () { return '+=' + window.innerHeight * 1.3; })
+      .fromTo('.hero-controls', { opacity: 1 }, { opacity: 0, duration: 0.15 }, 0)
+      .fromTo('.hero-brand', { y: 0, scale: 1 }, { y: function () { return window.innerHeight * 0.3; }, scale: 1.3, duration: 0.6 }, 0)
+      .fromTo('.hero-brand', { opacity: 1 }, { opacity: 0, duration: 0.35 }, 0.15)
+      .fromTo(film, { y: 0 }, {
+        y: function () { return (window.innerHeight - film.offsetHeight) / 2 - film.offsetTop; }, duration: 0.7, ease: 'power1.inOut'
+      }, 0.1)
+      .fromTo(film, { scale: 1 }, { scale: 0.86, duration: 0.4 }, 0.1)
+      .to(film, { scale: 1, duration: 0.5 }, 0.6)
+      .to({}, { duration: 0.2 }, 1.1);
   }
 
   /* 02: the title parts, then each scene opens from a small frame */
@@ -65,6 +83,11 @@
     /* the frame is an inset driven by --t (top and bottom), --s (sides) and --r */
     var shut = { '--t': 50, '--s': 50, '--r': 14 };
     var small = { '--t': c.wide ? 30 : 36, '--s': c.wide ? 38 : 24, '--r': 14, duration: 0.35 };
+    if (c.upright) {
+      /* on phones each scene opens exactly over the horizontal video, then grows */
+      shut = { '--t': 50, '--s': 0, '--r': 0 };
+      small = { '--t': function () { return 50 - 50 * (window.innerWidth * 0.5625) / window.innerHeight; }, '--s': 0, '--r': 0, duration: 0.35 };
+    }
 
     /* the chapter arrives: the two halves come together */
     scrub('#philosophy', 'top bottom', 'top top')
@@ -73,16 +96,16 @@
 
     /* 0–5 pinned · the last screen of the section is covered by chapter 03 */
     var tl = scrub('#philosophy', 'top top', 'bottom bottom');
-    tl.to(line[0], { yPercent: -140, scale: 1.25, transformOrigin: '0% 50%', duration: 0.9 }, 0.1)
-      .to(line[1], { yPercent: 140, scale: 1.25, transformOrigin: '100% 50%', duration: 0.9 }, 0.1)
-      .to(line, { opacity: 0, duration: 0.25 }, 0.8);
+    tl.to(line[0], { yPercent: -140, scale: 1.25, transformOrigin: '0% 50%', duration: 0.9 }, 0.35)
+      .to(line[1], { yPercent: 140, scale: 1.25, transformOrigin: '100% 50%', duration: 0.9 }, 0.35)
+      .to(line, { opacity: 0, duration: 0.25 }, 1.05);
     scenes.forEach(function (scene, i) {
-      var at = i * 1.25;
+      var at = 0.25 + i * 1.2; /* a moment for the title first */
       var word = scene.querySelector('h3');
       var copy = scene.querySelector('p');
       tl.fromTo(scene, shut, small, at)
         .to(scene, { '--t': 0, '--s': 0, '--r': 0, duration: 0.5, ease: 'power1.in' }, at + 0.35)
-        .fromTo(scene.querySelector('.slot'), { scale: 1.5 }, { scale: 1, duration: 1.25 }, at)
+        .fromTo(scene.querySelector('.slot'), { scale: 1.5 }, { scale: 1, duration: 1.15 }, at)
         .fromTo(word, { xPercent: i % 2 ? 60 : -60, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.3, ease: 'power1.out' }, at + 0.65)
         .fromTo(copy, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.18 }, at + 0.8);
     });

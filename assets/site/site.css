@@ -156,7 +156,7 @@ section { position: relative; overflow-x: clip; }
 }
 .hero-sight { position: absolute; top: 0; left: 0; width: 1px; height: 100%; pointer-events: none; }
 .hero-media, .hero-shade, .veil { position: absolute; inset: 0; }
-/* the video is the protagonist: only its lower edge is darkened, for the logo */
+/* the video is the protagonist: on wide screens it fills them and only its lower edge is darkened, for the logo */
 .hero-shade { background: linear-gradient(transparent 52%, rgba(9, 8, 10, 0.68) 76%, rgba(9, 8, 10, 0.9)); }
 .slot-video { opacity: 0; transition: opacity 0.4s; }
 .slot-video.on { opacity: 1; }
@@ -181,6 +181,26 @@ section { position: relative; overflow-x: clip; }
 @media (max-height: 520px) {
   .hero-in { flex-direction: row; justify-content: space-between; align-items: flex-end; text-align: left; }
   .hero-mark img { width: 34vh; margin: 0; }
+}
+
+/* upright screens: the video keeps its own horizontal shape, edge to edge
+   under the header, and nothing sits on top of it */
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    display: flex; flex-direction: column;
+    height: auto; min-height: 100vh; min-height: 100svh;
+    padding-top: calc(3.7rem + env(safe-area-inset-top));
+  }
+  .hero-media { position: relative; inset: auto; flex: none; width: 100%; aspect-ratio: 16 / 9; }
+  .hero-shade, .veil { display: none; }
+  .hero-in {
+    position: static; flex: 1;
+    flex-direction: column; justify-content: flex-start; align-items: center; text-align: center;
+    padding-top: 1.25rem; padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+  }
+  .hero-controls { order: -1; }
+  .hero-brand { margin: auto 0; padding: 1.5rem 0; }
+  .hero-mark img { width: min(78vw, 520px); margin: 0 auto; }
 }
 
 /* ── 02 philosophy ── */

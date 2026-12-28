@@ -6,7 +6,7 @@
 
   /* keyboard: bring the hero back when one of its buttons gets focus while covered */
   $('.hero-controls').addEventListener('focusin', function (e) {
-    if (e.target.matches(':focus-visible') && window.scrollY > window.innerHeight * 0.6) {
+    if (e.target.matches(':focus-visible') && window.scrollY > window.innerHeight * 0.15) {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
   });
@@ -17,13 +17,13 @@
   $('#menu-close').addEventListener('click', function () { menu.close(); });
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.close(); });
 
-  /* ── videos in slots: right crop for the screen; they play only in view ── */
+  /* ── videos in slots: lighter file for phones; they play only in view ── */
   var upright = matchMedia('(max-aspect-ratio: 1/1)');
   function pickSource(v) {
-    var file = (upright.matches ? v.dataset.tall : v.dataset.wide) || v.dataset.tall || v.dataset.wide;
+    var file = (upright.matches && v.dataset.phone) || v.dataset.wide;
     if (v.getAttribute('src') !== file) v.src = file;
   }
-  /* the phone was turned: change the crop and go on from the same moment */
+  /* the phone was turned: change the file and go on from the same moment */
   function turned() {
     document.querySelectorAll('.slot-video[src]').forEach(function (v) {
       var at = v.currentTime, running = !v.paused;
