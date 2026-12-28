@@ -2989,7 +2989,7 @@
        No reading text below 12px. Tracking is reduced so the larger
        sizes keep the same line rhythm. Desktop is unchanged.
     ───────────────────────────────────────── */
-    @media (max-width: 900px) {
+    @media (max-width: 900px), (max-width: 1000px) and (max-height: 500px) {
       #hero .ag-sub,
       #main > footer .footer-text,
       #hero .footer-text,
@@ -3146,10 +3146,39 @@
       #home-hero .hero-urgency { color: #d9b57c; }
     }
 
+    /* age gate on phones held sideways: everything in one column, no overlap */
+    @media (max-width: 1000px) and (max-height: 500px) {
+      #hero { overflow-y: auto; }
+      #hero .ag-logo-wrap {
+        position: relative;
+        top: auto;
+        flex-shrink: 0;
+        align-self: flex-start; /* corner, clear of the model's face */
+        width: auto;
+        margin: 0 0 auto;
+        padding: 0.9rem 0;
+      }
+      #hero .ag-logo { width: 104px; }
+      #hero .ag-heading { margin-bottom: 0.4rem; }
+      #hero .ag-sub { margin-bottom: 0.9rem; }
+      #hero footer { padding: 0.9rem 0 0.7rem; }
+      #hero .footer-text { max-width: 680px; }
+      #hero .footer-copyright { margin-top: 0.3rem; }
+    }
+
     /* ── music button — phones and tablets: the player opens on tap
        instead of covering the page ── */
     #sp-open { display: none; }
-    @media (max-width: 900px) {
+    /* a closed player is out of the tab order */
+    #sp-player {
+      visibility: hidden;
+      transition:
+        opacity    0.62s cubic-bezier(0.16, 1, 0.3, 1),
+        transform  0.62s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0s linear 0.62s;
+    }
+    #sp-player.sp-visible { visibility: visible; transition-delay: 0s; }
+    @media (max-width: 900px), (max-width: 1000px) and (max-height: 500px) {
       #sp-open.sp-visible {
         position: fixed;
         right: 14px;
@@ -3167,7 +3196,7 @@
         color: #ede8e1;
         cursor: pointer;
       }
-      .sp-close { width: 36px; height: 36px; top: -18px; right: -8px; color: #ede8e1; }
+      .sp-close { width: 44px; height: 44px; top: -26px; right: -8px; color: #ede8e1; }
       .sp-close svg { width: 10px; height: 10px; }
       #main > footer { padding-bottom: 76px; }
     }
@@ -3657,7 +3686,7 @@
             setTimeout(function () { gate.classList.add('gone'); }, 800); /* remove from paint */
             /* show floating player after hero entrance animations settle */
             setTimeout(function () {
-              if (window.matchMedia('(max-width: 900px)').matches) {
+              if (isTouchLayout()) {
                 document.getElementById('sp-open').classList.add('sp-visible');
               } else {
                 openPlayer();
@@ -3678,6 +3707,11 @@
       enterSite();
     });
 
+    /* phones (portrait and landscape) and tablets — same query as the CSS */
+    function isTouchLayout() {
+      return window.matchMedia('(max-width: 900px), (max-width: 1000px) and (max-height: 500px)').matches;
+    }
+
     /* ── FLOATING SPOTIFY PLAYER — loads Spotify only when it is shown ── */
     function openPlayer() {
       var sp = document.getElementById('sp-player');
@@ -3690,7 +3724,10 @@
       document.body.classList.add('sp-active');
     }
 
-    document.getElementById('sp-open').addEventListener('click', openPlayer);
+    document.getElementById('sp-open').addEventListener('click', function () {
+      openPlayer();
+      document.getElementById('sp-close').focus();
+    });
 
     /* ── FLOATING SPOTIFY PLAYER — close button ── */
     (function () {
@@ -3702,8 +3739,10 @@
         player.classList.remove('sp-visible');
         player.classList.add('sp-closed');
         document.body.classList.remove('sp-active');
-        if (window.matchMedia('(max-width: 900px)').matches) {
-          document.getElementById('sp-open').classList.add('sp-visible');
+        if (isTouchLayout()) {
+          var openBtn = document.getElementById('sp-open');
+          openBtn.classList.add('sp-visible');
+          openBtn.focus();
         }
       });
     })();
