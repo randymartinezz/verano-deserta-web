@@ -95,7 +95,8 @@
   /* ── partner form: not connected yet, and it says so ── */
   $('#apply').addEventListener('submit', function (e) {
     e.preventDefault();
-    this.querySelector('.form-note').textContent =
-      'No se envió: este formulario todavía no está conectado. Escríbenos a management@veranodesert.com.';
+    var note = this.querySelector('.form-note');
+    note.textContent = 'No se envió: este formulario todavía no está conectado. Escríbenos a management@veranodesert.com.';
+    note.scrollIntoView({ block: 'center' });
   });
 })();
