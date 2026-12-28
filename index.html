@@ -2016,11 +2016,7 @@
       .nvo-footer { padding: 1.4rem 1.5rem 2.2rem; }
     }
 
-    /* ─────────────────────────────────────────
-       EVENT HERO — La Nena × Verano Desert
-    ───────────────────────────────────────── */
-
-    /* ── hero entrance keyframe (self-contained, no external class dep) ── */
+    /* ── entrance keyframes — shared by the age gate and the hero ── */
     @keyframes hv-rise {
       from { opacity: 0; transform: translateY(14px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -2030,110 +2026,6 @@
       to   { opacity: 1; }
     }
 
-
-    /* dark luxury overlay — cinematic top/bottom fade */
-
-    /* radial edge vignette — mirrors age gate treatment */
-
-    /* all direct children sit above the overlay */
-
-    /* ── hero entrance animations — fire once #main becomes visible ── */
-    /* elements default to visible; animation adds the rise/fade entrance */
-
-    /* btn inside hv-elem-7: entrance + gradient together — mirrors .ag-btn exactly.
-       Gradient starts at 2.30s (= 1.20s delay + 1.10s duration), matching age gate timing. */
-
-    /* aged-gold horizontal divider — mirrors age gate rule */
-    .hero-divider {
-      height: 1px;
-      width: min(340px, 72vw);
-      background: linear-gradient(90deg,
-        transparent 0%,
-        rgba(110, 25, 32, 0.20) 8%,
-        rgba(176, 138, 80, 0.50) 28%,
-        rgba(176, 138, 80, 0.78) 50%,
-        rgba(176, 138, 80, 0.50) 72%,
-        rgba(110, 25, 32, 0.20) 92%,
-        transparent 100%);
-      margin-bottom: 3.4rem;
-    }
-
-    /* Dress code block below event logo */
-    .hero-dresscode {
-      text-align: center;
-      margin-top: 0;
-      margin-bottom: 2.6rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-dresscode-line1 {
-      font-family: var(--font);
-      font-size: 0.36rem;
-      font-weight: 400;
-      letter-spacing: 0.40em;
-      text-transform: uppercase;
-      color: #fdf4e4;
-      margin: 0 0 0.55rem;
-    }
-
-    .hero-dresscode-line2 {
-      font-family: var(--font);
-      font-size: 0.29rem;
-      font-weight: 300;
-      letter-spacing: 0.30em;
-      text-transform: uppercase;
-      color: rgba(253, 244, 228, 0.62);
-      margin: 0;
-    }
-
-    @media (max-width: 560px) {
-      .hero-dresscode { margin-bottom: 2.0rem; }
-      .hero-dresscode-line1 { font-size: 0.30rem; letter-spacing: 0.30em; }
-      .hero-dresscode-line2 { font-size: 0.24rem; letter-spacing: 0.22em; }
-    }
-
-    /* ¿Quién Mató a La Nena? event logo — top center, dominant */
-
-    /* Brand pair — La Nena + Verano Desert side by side below CTA */
-
-    /* Event info text — #fdf4e4 warm cream, scoped to hero only */
-
-    /* "¿QUIÉN MATÓ A LA NENA?" — main narrative question */
-
-    /* wider CTA */
-
-    /* urgency text pinned to bottom of section */
-
-    @media (max-width: 560px) {
-
-      .hero-event-block {
-        width: 82%;
-        margin-left: auto;
-        margin-right: auto;
-        transform: scale(1.3);
-        transform-origin: center center;
-      }
-
-      .hero-event-grid { flex-direction: row; align-items: flex-start; justify-content: center; }
-
-      .hero-event-item {
-        flex: 0 0 20vw;
-        padding: 0;
-      }
-
-      .hero-event-sep {
-        width: 1px;
-        height: 32px;
-        flex-shrink: 0;
-        margin-top: 1.1rem;
-      }
-
-      .hero-event-item-label   { font-size: 1.15vw; letter-spacing: 0.24em; }
-      .hero-event-day          { font-size: 1.25vw; letter-spacing: 0.18em; }
-      .hero-event-item-value--date  { font-size: 2.45vw; letter-spacing: 0.06em; }
-      .hero-event-item-value--venue { font-size: 1.95vw; letter-spacing: 0.06em; }
-    }
 
     /* ─────────────────────────────────────────
        ARCHIVE — cinematic horizontal drag
@@ -2882,8 +2774,6 @@
       .nvo-num,
       .nvo-footer-text,
       .nvo-footer-est,
-      .hero-dresscode-line1,
-      .hero-dresscode-line2,
       .gr-label,
       .gr-sub,
       .gr-counter,
@@ -2912,8 +2802,6 @@
       }
 
       #hero .ag-sub,
-      .hero-dresscode-line1,
-      .hero-dresscode-line2,
       .gr-label,
       .gr-sub,
       .concept-label,
@@ -3009,7 +2897,6 @@
       .concept-trust,
       .concept-detail,
       .final-cta-sub,
-      .hero-dresscode-line2,
       .footer-email,
       #main > footer .footer-email,
       .nvo-num,
@@ -3134,7 +3021,7 @@
     }
     #cine-hero .ch-eyebrow { color: #d0a565; margin-bottom: 1.7rem; }
     #cine-hero .ch-line    { color: rgba(237, 232, 225, 0.88); margin-top: 1.9rem; }
-    #cine-hero h1 { margin: 0; line-height: 0; }
+    #cine-hero .ch-mark { line-height: 0; }
     #cine-hero .ch-logo {
       width: min(74vw, 360px, 70vh);
       height: auto;
@@ -3147,10 +3034,6 @@
       margin-left: -40px;
       width: 80px;
       bottom: 1.4rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.6rem;
       min-height: 44px;
       color: rgba(237, 232, 225, 0.8);
       font-size: 0.75rem;
@@ -3158,6 +3041,12 @@
       text-indent: 0.22em;
       text-transform: uppercase;
       text-decoration: none;
+    }
+    #cine-hero .ch-cue-fade {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
     }
     #cine-hero .ch-cue i {
       display: block;
@@ -3195,7 +3084,7 @@
       #cine-hero .ch-line { font-size: 0.8125rem; letter-spacing: 0.42em; margin-right: -0.42em; }
       #cine-hero .ch-cue { bottom: 8rem; } /* clear of the music player */
     }
-    @media (max-height: 640px) and (min-width: 901px), (max-height: 420px) {
+    @media (max-height: 780px) and (min-width: 901px), (max-height: 540px) {
       #cine-hero .ch-cue { display: none; }
     }
     @media (max-height: 420px) {
@@ -3205,12 +3094,12 @@
     }
     /* entrance after the age gate */
     #main.visible #cine-hero .ch-eyebrow { animation: hv-fade 1.2s ease 0.7s both; }
-    #main.visible #cine-hero h1          { animation: hv-fade 1.6s ease 0.35s both; }
+    #main.visible #cine-hero .ch-mark          { animation: hv-fade 1.6s ease 0.35s both; }
     #main.visible #cine-hero .ch-line    { animation: hv-fade 1.2s ease 1.1s both; }
     #main.visible #cine-hero .ch-cue     { animation: hv-fade 1s ease 1.7s both; }
     @media (prefers-reduced-motion: no-preference) {
       #main.visible #cine-hero .ch-media img { animation: ch-settle 3.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
-      #main.visible #cine-hero h1            { animation: ch-logo 2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both; }
+      #main.visible #cine-hero .ch-mark            { animation: ch-logo 2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both; }
       #main.visible #cine-hero .ch-light     { animation: ch-light 7s ease-in-out 1.5s infinite; }
       #main.visible #cine-hero .ch-cue i     { animation: ch-cue 2.2s ease-in-out infinite; }
     }
@@ -3370,10 +3259,10 @@
       <div class="ch-shade" aria-hidden="true"></div>
       <div class="ch-content">
         <p class="ch-eyebrow">Punta Cana &mdash; Dominican Republic</p>
-        <h1><img class="ch-logo" src="assets/logos/primary/logo.png" alt="VERANO DESERT®" width="1153" height="670"></h1>
+        <div class="ch-mark"><img class="ch-logo" src="assets/logos/primary/logo.png" alt="VERANO DESERT®" width="1153" height="670"></div>
         <p class="ch-line">Music &middot; Culture &middot; Experience</p>
       </div>
-      <a class="ch-cue" href="#gallery-recap" aria-label="Scroll to the next chapter"><span>Scroll</span><i aria-hidden="true"></i></a>
+      <a class="ch-cue" href="#gallery-recap" aria-label="Scroll to the next chapter"><span class="ch-cue-fade"><span>Scroll</span><i aria-hidden="true"></i></span></a>
       <div class="hero-veil" aria-hidden="true"></div>
     </section>
     </div>

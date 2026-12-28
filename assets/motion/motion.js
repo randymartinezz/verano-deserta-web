@@ -36,7 +36,7 @@
     buildFrames();
     splitWords($('.concept-text'));
     [$('.arc-header-title'), $('.sound-title'), $('.final-cta-heading')].forEach(splitWords);
-    $$('#cine-hero h1, .ch-eyebrow, .ch-line, .ch-cue, .gr-card, .arc-card').forEach(function (el) {
+    $$('#cine-hero .ch-mark, .ch-eyebrow, .ch-line, .gr-card, .arc-card').forEach(function (el) {
       el.classList.add('m-v');
     });
     $$('.arc-card').forEach(function (card, i) { card.style.setProperty('--i', i); });
@@ -94,11 +94,11 @@
       }
     })
       .fromTo('.ch-media', { scale: 1 }, { scale: 1.32 }, 0)
-      .fromTo('#cine-hero h1', { '--my': '0px', '--ms': 1 }, { '--my': h(-0.12), '--ms': 1.18 }, 0)
+      .fromTo('#cine-hero .ch-mark', { '--my': '0px', '--ms': 1 }, { '--my': h(-0.12), '--ms': 1.18 }, 0)
       .fromTo('.ch-eyebrow', { '--my': '0px' }, { '--my': h(-0.26) }, 0)
       .fromTo('.ch-line', { '--my': '0px' }, { '--my': h(-0.02) }, 0)
       .fromTo('.ch-content', { opacity: 1 }, { opacity: 0, duration: 0.45 }, 0.4)
-      .fromTo('.ch-cue', { '--my': '0px' }, { '--my': h(-0.1), duration: 0.3 }, 0)
+      .fromTo('.ch-cue-fade', { opacity: 1 }, { opacity: 0, duration: 0.12 }, 0)
       .fromTo('.hero-veil', { opacity: 0 }, { opacity: 0.8 }, 0);
   }
 
