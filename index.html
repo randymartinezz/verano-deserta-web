@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,6 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" as="image" href="assets/site/media/recap-poster.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/site/montserrat.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/site/bodoni-moda.woff2" crossorigin>
   <script>
     /* before first paint: skip the age gate already answered in this visit */
     try { if (sessionStorage.getItem('vd-age') === 'ok') document.documentElement.classList.add('entered'); } catch (e) {}
@@ -29,42 +30,163 @@
     <div class="gate-glow" aria-hidden="true"></div>
     <div class="gate-in">
       <img class="gate-logo" src="assets/site/logo-white.webp" width="892" height="432" alt="VERANO DESERT®">
-      <p id="gate-title" class="gate-title">Debes ser mayor de 18 para entrar</p>
-      <button id="enter-btn" class="btn btn-main glass" type="button">Soy mayor de 18</button>
+      <p id="gate-title" class="gate-title">You must be 18 or older to enter</p>
+      <button id="enter-btn" class="btn btn-main glass" type="button">I am 18 or older</button>
     </div>
   </div>
 
   <div id="site" tabindex="-1">
 
     <header id="nav">
-      <a href="#home" aria-label="VERANO DESERT®, inicio"><img src="assets/site/logo-white.webp" width="892" height="432" alt=""></a>
+      <a href="#home" aria-label="VERANO DESERT®, home"><img src="assets/site/logo-white.webp" width="892" height="432" alt=""></a>
     </header>
 
     <main>
 
-      <!-- ── 01 HERO ── -->
-      <section id="home" aria-label="VERANO DESERT®">
-        <div class="hero">
-          <div class="hero-media">
-            <img src="assets/site/media/recap-poster.webp" width="1280" height="720" alt="Asistentes con máscaras en una fiesta de VERANO DESERT®" fetchpriority="high">
-            <video id="hero-video" muted loop playsinline preload="none" aria-label="Video recap de la última fiesta de VERANO DESERT®"
-                   data-phone="assets/site/media/recap-960.mp4" data-wide="assets/site/media/recap-1280.mp4"></video>
+      <!-- ── 1 HERO ── -->
+      <section id="home" class="hero" aria-labelledby="hero-title">
+        <div class="hero-media">
+          <img src="assets/site/media/recap-poster.webp" width="1280" height="720" alt="Guests in masks at a VERANO DESERT® night" fetchpriority="high">
+          <video id="hero-video" muted loop playsinline preload="none" aria-label="Recap of the latest VERANO DESERT® night"
+                 data-phone="assets/site/media/recap-960.mp4" data-wide="assets/site/media/recap-1280.mp4"></video>
+        </div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-controls">
+          <button id="hero-sound" class="icon glass glass-blur" type="button" aria-label="Turn sound on">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="when-on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="when-off" d="M15.500 9.500l5 5m0-5l-5 5"/></svg>
+          </button>
+          <button id="hero-play" class="icon glass glass-blur" type="button" aria-label="Play video">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="when-on" d="M9 6.500v11M15 6.500v11"/><path class="when-off" d="M8.500 6v12l9.500-6z"/></svg>
+          </button>
+        </div>
+        <div class="hero-in">
+          <h1 id="hero-title">Punta Cana, <span>after dark.</span></h1>
+          <p class="hero-sub">VERANO DESERT® curates nights of music, atmosphere and character.</p>
+          <div class="hero-cta">
+            <a class="btn glass glass-blur" href="#next">Next event</a>
+            <a class="btn btn-ghost" href="#editions">Past editions</a>
           </div>
-          <div class="hero-shade" aria-hidden="true"></div>
-          <div class="hero-in">
-            <div class="hero-brand">
-              <h1 class="hero-mark"><img src="assets/site/logo-white.webp" width="892" height="432" alt="VERANO DESERT®"></h1>
-              <p class="hero-place" lang="en">Punta Cana, Dominican Republic</p>
+        </div>
+        <a class="hero-scroll" href="#statement" aria-label="Scroll to the next section"><span>Scroll</span></a>
+      </section>
+
+      <!-- ── 2 BRAND STATEMENT ── -->
+      <section id="statement">
+        <img src="assets/site/media/recap-candle.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+        <div class="st-in">
+          <h2>More than <span>a party.</span></h2>
+          <p>We compose each night the way a director composes a film. The music, the light, the room and the guests all belong to the same scene.</p>
+        </div>
+      </section>
+      <figure class="frame"><img src="assets/site/media/recap-silhouette.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Two guests in silhouette against a red wall"></figure>
+
+      <!-- ── 3 THE EXPERIENCE ── -->
+      <section id="experience">
+        <h2>The experience</h2>
+        <ul class="xp-list">
+          <li class="xp xp-1 wide">
+            <img src="assets/site/media/recap-music.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Hands on the decks beside lit candles">
+            <h3>Music curation</h3>
+            <p>Every set is chosen for the room, and built from the first hour to the last.</p>
+          </li>
+          <li class="xp xp-2 tall">
+            <img src="assets/site/media/recap-atmosphere.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Candelabras burning against a red wall">
+            <h3>Atmosphere</h3>
+            <p>Candles, colour and shadow. The venue is dressed for one night only.</p>
+          </li>
+          <li class="xp xp-3 tall">
+            <img src="assets/site/media/recap-mask.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Guest in a black feathered mask and a crystal choker">
+            <h3>Visual identity</h3>
+            <p>One idea runs through everything you see, from the door to the last light.</p>
+          </li>
+          <li class="xp xp-4 wide">
+            <img src="assets/site/media/recap-crowd.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The crowd with its hands up under amber light">
+            <h3>Community</h3>
+            <p>A crowd that dresses for the occasion and gives the night its energy.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ── 4 PAST EDITIONS ──
+           To fill an edition: change its photo and texts, delete its <p class="tag">,
+           and turn the disabled button into a link like the first one. -->
+      <section id="editions">
+        <h2>Past editions</h2>
+        <ul class="ed-list">
+          <li class="ed">
+            <img src="assets/site/media/recap-booth.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The DJ booth surrounded by candles">
+            <p class="tag">Provisional: name and date pending</p>
+            <div class="ed-box glass glass-blur">
+              <h3>Latest edition</h3>
+              <p class="ed-when">Date to be confirmed, Punta Cana</p>
+              <p>Masks, candlelight and a room in red.</p>
+              <a class="btn glass" href="#gallery">View edition</a>
             </div>
-            <div class="hero-controls">
-              <button id="hero-sound" class="btn glass glass-blur" type="button">Activar sonido</button>
-              <button id="hero-play" class="btn glass glass-blur" type="button">Reproducir</button>
+          </li>
+          <li class="ed">
+            <img src="assets/site/media/recap-arch.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A single candle inside a dark arch">
+            <p class="tag">Provisional: photo and details pending</p>
+            <div class="ed-box glass glass-blur">
+              <h3>Edition name</h3>
+              <p class="ed-when">Date and venue to be confirmed</p>
+              <p>One line about the night goes here.</p>
+              <button class="btn glass" type="button" disabled>View edition</button>
             </div>
+          </li>
+          <li class="ed">
+            <img src="assets/site/media/recap-shelves.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Sculptural bottles on a backlit wall">
+            <p class="tag">Provisional: photo and details pending</p>
+            <div class="ed-box glass glass-blur">
+              <h3>Edition name</h3>
+              <p class="ed-when">Date and venue to be confirmed</p>
+              <p>One line about the night goes here.</p>
+              <button class="btn glass" type="button" disabled>View edition</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ── 5 GALLERY ── -->
+      <section id="gallery">
+        <h2>Inside the night</h2>
+        <ul class="gal">
+          <li class="g1"><img src="assets/site/media/recap-guests.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Guest in a gold mask and a beaded dress, arms open"></li>
+          <li class="g2"><img src="assets/site/media/recap-eyes.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Black sequinned mask with crystal eyes"></li>
+          <li class="g3"><img src="assets/site/media/recap-gold.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Guest in a golden filigree mask"></li>
+          <li class="g4"><img src="assets/site/media/recap-portrait.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Guest in a jewelled mask and black lace"></li>
+          <li class="g5"><img src="assets/site/media/recap-dancer.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Guest in a lace mask among candles"></li>
+          <li class="g6"><img src="assets/site/media/recap-nun.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Performer dressed as a nun beside a wall of candles"></li>
+          <li class="g7"><img src="assets/site/media/recap-singers.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Two singers facing each other by candlelight"></li>
+        </ul>
+      </section>
+
+      <!-- ── 6 NEXT EVENT ── -->
+      <section id="next">
+        <img src="assets/site/media/recap-neon.webp" width="1280" height="720" loading="lazy" decoding="async" alt="The VERANO DESERT® neon sign on a red wall">
+        <p class="tag">Provisional: event, date and venue pending</p>
+        <div class="nx-in">
+          <h2>The next night</h2>
+          <p>Date and venue will be announced on our channels.</p>
+          <div class="hero-cta">
+            <a class="btn glass glass-blur" href="https://www.instagram.com/veranodesert" target="_blank" rel="noopener">Follow on Instagram</a>
+            <a class="btn btn-ghost" href="mailto:management@veranodesert.com">Write to us</a>
           </div>
         </div>
       </section>
 
     </main>
+
+    <!-- ── 7 FOOTER ── -->
+    <footer id="footer">
+      <a class="ft-logo" href="#home" aria-label="VERANO DESERT®, back to top"><img src="assets/site/logo-white.webp" width="892" height="432" loading="lazy" alt=""></a>
+      <ul class="ft-links">
+        <li><a href="https://www.instagram.com/veranodesert" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.threads.net/@veranodesert" target="_blank" rel="noopener">Threads</a></li>
+        <li><a href="https://www.facebook.com/veranodesert" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="mailto:management@veranodesert.com">management@veranodesert.com</a></li>
+      </ul>
+      <p class="ft-legal">Admission is reserved and subject to approval.<br>© 2026 VERANO DESERT®. Punta Cana, Dominican Republic.</p>
+    </footer>
 
   </div>
 </body>

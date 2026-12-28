@@ -6,13 +6,24 @@
   font-weight: 100 900;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('bodoni-moda.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
 
 :root {
   --night: #09080a;
-  --cream: #e8e2d9;
+  --charcoal: #121012;
+  --cream: #ece6dd;
+  --smoke: #aaa39b;
   --gold: #d0a565;
+  --line: rgba(236, 230, 221, 0.16);
   --pad: clamp(1.25rem, 5vw, 5rem);
-  --font: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --gap: clamp(6rem, 12vw, 11rem);
+  --sans: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --display: 'Bodoni Moda', 'Didot', 'Bodoni MT', 'Times New Roman', serif;
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -20,43 +31,68 @@
 html {
   background: var(--night);
   color: var(--cream);
-  font: 400 1rem/1.55 var(--font);
+  font: 400 1rem/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
-  overflow-x: clip;
 }
 html:not(.entered) { overflow: hidden; }
-body { min-width: 0; }
 img, svg, video { display: block; max-width: 100%; }
 a { color: inherit; }
-ul, ol { list-style: none; }
-button, input, textarea { font: inherit; color: inherit; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; }
 #site:focus { outline: none; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+/* a lower optical size keeps the hairlines visible over pictures and on phones */
+h1, h2 { font-variation-settings: 'opsz' 34; letter-spacing: -0.022em; line-height: 1; }
+h2 { font-size: clamp(2.7rem, 6.4vw, 6rem); }
+h3 { font-variation-settings: 'opsz' 16; font-size: clamp(1.55rem, 2.2vw, 2.1rem); line-height: 1.15; letter-spacing: -0.01em; }
 
 /* ── glass: every button and box on the site ──
    same recipe as the agency CRM (tint, lit edge, sheen from the top left) in the
    brand's cream. The blur is only for glass over a picture: add .glass-blur */
 .glass {
   position: relative; isolation: isolate; overflow: hidden;
-  border: 1px solid rgba(232, 226, 217, 0.32);
-  background-color: rgba(232, 226, 217, 0.13);
+  border: 1px solid rgba(236, 230, 221, 0.3);
+  background-color: rgba(236, 230, 221, 0.1);
   color: #fff;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.32), inset 0 -10px 16px -14px rgba(0, 0, 0, 0.35), 0 16px 36px -20px rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28), inset 0 -10px 16px -14px rgba(0, 0, 0, 0.35);
 }
 .glass::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(120% 140% at 20% -20%, rgba(232, 226, 217, 0.42), rgba(232, 226, 217, 0.12) 35%, transparent 60%);
+  background: radial-gradient(120% 140% at 20% -20%, rgba(236, 230, 221, 0.34), rgba(236, 230, 221, 0.09) 35%, transparent 60%);
+}
+.glass-blur {
+  background-color: rgba(38, 32, 29, 0.46);
+  -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%);
 }
 .btn {
-  min-height: 48px; padding: 0 1.3rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 0 1.5rem;
   border-radius: 999px;
-  font-size: 0.9rem; font-weight: 600; line-height: 1.3; white-space: nowrap;
+  font-size: 0.875rem; font-weight: 500; line-height: 1.2; white-space: nowrap; text-decoration: none;
   cursor: pointer;
   transition: background-color 0.18s, border-color 0.18s;
 }
-.btn:hover { background-color: rgba(232, 226, 217, 0.22); border-color: rgba(232, 226, 217, 0.55); }
-.btn-main { min-height: 54px; padding: 0 2rem; font-size: 1rem; }
+.btn.glass:hover { background-color: rgba(236, 230, 221, 0.24); border-color: rgba(236, 230, 221, 0.6); }
+.btn:disabled { opacity: 0.6; cursor: default; pointer-events: none; }
+/* the second action: the CRM's ghost button, edge only */
+.btn-ghost { border: 1px solid rgba(236, 230, 221, 0.26); }
+.btn-ghost:hover { background-color: rgba(236, 230, 221, 0.1); border-color: rgba(236, 230, 221, 0.6); }
+.icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
+.icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.icon:not(.is-on) .when-on, .icon.is-on .when-off { display: none; }
+
+@media (max-width: 359px) { .hero-cta .btn { padding: 0 1.1rem; } }
+
+/* waiting for the real material */
+.tag {
+  position: absolute; z-index: 1; top: 1rem; left: 1rem; max-width: calc(100% - 2rem);
+  padding: 0.25rem 0.6rem; border-radius: 3px;
+  background: rgba(9, 8, 10, 0.78);
+  font-size: 0.75rem; line-height: 1.4;
+}
 
 /* ── age gate ── */
 #gate {
@@ -70,74 +106,166 @@ button, input, textarea { font: inherit; color: inherit; }
 .entered #gate { opacity: 0; visibility: hidden; }
 .gate-glow { position: absolute; inset: 0; background: radial-gradient(70% 40% at 50% 100%, rgba(214, 92, 34, 0.5), transparent 75%); }
 .gate-in { position: relative; padding: 2rem var(--pad); }
-.gate-logo { width: min(64vw, 340px, 60vh); height: auto; margin: 0 auto; }
-.gate-title { margin: 2.6rem auto 1.6rem; font-size: 1.05rem; font-weight: 500; max-width: 20em; }
+.gate-logo { width: min(46vw, 220px, 50vh); height: auto; margin: 0 auto; }
+.gate-title { margin: 2.6rem auto 1.6rem; }
 
 /* ── top bar: only the logo ── */
-#nav {
-  position: fixed; z-index: 20; inset: 0 0 auto;
-  padding: calc(0.7rem + env(safe-area-inset-top)) var(--pad) 0.7rem;
-  background: linear-gradient(rgba(9, 8, 10, 0.85) 35%, rgba(9, 8, 10, 0.62) 72%, transparent);
-  pointer-events: none;
-}
-#nav a { display: inline-block; pointer-events: auto; }
-#nav img { width: 90px; height: auto; }
+#nav { position: absolute; z-index: 5; top: 0; left: 0; padding: calc(0.8rem + env(safe-area-inset-top)) var(--pad) 0; }
+#nav a { display: block; }
+#nav img { width: 86px; height: auto; }
 
-/* ── 01 hero ──
+/* ── 1 hero ──
    upright screens: the video keeps its own horizontal shape, edge to edge under
-   the header, with the brand right below it and nothing on top of it */
+   the bar, and nothing sits on top of it */
 .hero {
-  --bar: calc(4.1rem + env(safe-area-inset-top));
+  position: relative;
   display: flex; flex-direction: column;
   min-height: 100vh; min-height: 100svh;
-  padding-top: var(--bar);
+  padding-top: calc(4.2rem + env(safe-area-inset-top));
 }
 .hero-media { position: relative; flex: none; aspect-ratio: 16 / 9; overflow: hidden; }
 .hero-media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 #hero-video { opacity: 0; transition: opacity 0.4s; }
 #hero-video.on { opacity: 1; }
 .hero-shade { display: none; }
-.hero-in {
-  flex: 1;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
-  padding: clamp(1.75rem, 6svh, 3.5rem) var(--pad) calc(1.5rem + env(safe-area-inset-bottom));
+.hero-controls { display: flex; justify-content: flex-end; gap: 0.6rem; padding: 0.9rem var(--pad) 0; }
+.hero-in { margin: auto 0; padding: 1.25rem var(--pad); }
+h1 { font-size: clamp(2.9rem, 14.2vw, 7rem); }
+h1 span, #statement h2 span { display: block; }
+.hero-sub { margin-top: 1.25rem; max-width: 27em; color: var(--cream); }
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 1.75rem; }
+.hero-scroll {
+  align-self: flex-start;
+  display: flex; align-items: center; gap: 0.8rem;
+  min-height: 44px; margin: 0 var(--pad) calc(0.8rem + env(safe-area-inset-bottom));
+  font-size: 0.8rem; color: var(--smoke); text-decoration: none;
 }
-/* the logo spans the page, or the room left between the video and the buttons */
-.hero-mark img { width: min(100%, max(150px, (100vh - 56.25vw - 17rem) * 2)); width: min(100%, max(150px, (100svh - 56.25vw - 17rem) * 2)); height: auto; }
-.hero-place { margin-top: 1.25rem; font-size: clamp(0.92rem, 4.6vw, 1.05rem); font-weight: 600; }
-.hero-controls { display: flex; gap: 0.6rem; }
-.hero-controls button { min-width: 7.4rem; }
+.hero-scroll::before { content: ''; width: 1px; height: 30px; background: linear-gradient(transparent, var(--gold)); }
 
-/* wide screens: the video fills them; only its lower edge is darkened, for the logo */
+/* wide screens: the video fills them, darkened only where the text is */
 @media (min-aspect-ratio: 1001/1000) {
-  .hero { position: relative; height: 100vh; height: 100svh; min-height: 320px; padding: 0; overflow: hidden; }
+  .hero { height: 100vh; height: 100svh; min-height: 340px; padding: 0; overflow: hidden; justify-content: flex-end; }
   .hero-media, .hero-shade { position: absolute; inset: 0; aspect-ratio: auto; }
   .hero-shade {
-    /* measured from the logo, so bright frames never wash it out at any window height */
-    --logo-top: calc(min(30vw, 480px, 60vh) * 0.484 + 5rem);
     display: block;
-    background: linear-gradient(to top, rgba(9, 8, 10, 0.9), rgba(9, 8, 10, 0.64) var(--logo-top), transparent calc(var(--logo-top) + 9rem));
+    background:
+      linear-gradient(rgba(9, 8, 10, 0.72), rgba(9, 8, 10, 0.55) 4.5rem, transparent 9.5rem),
+      linear-gradient(to top, rgba(9, 8, 10, 0.85), rgba(9, 8, 10, 0.1) 60%, transparent 75%);
   }
-  .hero-in {
-    position: absolute; inset: auto 0 0;
-    flex-direction: row; align-items: flex-end;
-    padding: 0 var(--pad) clamp(1rem, 4.5vh, 2.5rem);
+  /* a shade that follows the words, so white flashes in the video never hide them */
+  .hero-in::before {
+    content: ''; position: absolute; z-index: -1; inset: -9rem 0 0;
+    background: linear-gradient(to right, rgba(9, 8, 10, 0.66), rgba(9, 8, 10, 0.62) 42%, transparent 72%);
+    -webkit-mask-image: linear-gradient(transparent, #000 7.5rem); mask-image: linear-gradient(transparent, #000 7.5rem);
   }
-  .hero-mark img { width: min(30vw, 480px, 60vh); }
-  .hero-place { margin-top: 1rem; }
-  /* here the buttons sit on the video */
-  .glass-blur {
-    background-color: rgba(60, 52, 45, 0.42);
-    -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%);
-  }
-  .glass-blur:hover { background-color: rgba(110, 98, 86, 0.5); }
+  .hero-in { position: relative; z-index: 1; margin: 0; padding: 0 var(--pad) clamp(1.2rem, 7vh, 4.5rem); }
+  h1 { font-size: min(7.4vw, 15vh, 8rem); }
+  .hero-sub { margin-top: clamp(0.6rem, 2.4vh, 1.5rem); font-size: clamp(0.95rem, 1.25vw, 1.2rem); }
+  .hero-cta { margin-top: clamp(0.8rem, 3.6vh, 2.2rem); }
+  .hero-controls { position: absolute; z-index: 2; right: var(--pad); bottom: clamp(1.2rem, 7vh, 4.5rem); padding: 0; }
+  .hero-scroll { position: absolute; z-index: 2; left: 50%; bottom: 0; margin: 0; transform: translateX(-50%); flex-direction: column-reverse; gap: 0.4rem; color: var(--cream); }
+  .hero-scroll::before { height: clamp(24px, 5vh, 48px); background: linear-gradient(var(--gold), transparent); order: -1; }
 }
-@media (min-width: 1024px) {
-  #nav img { width: 116px; }
+@media (min-aspect-ratio: 1001/1000) and (max-height: 500px) { .hero-scroll { display: none; } }
+
+/* ── 2 statement ── */
+#statement { position: relative; padding-bottom: var(--gap); }
+#statement > img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 38% 50%;
+  -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 60%, transparent); mask-image: linear-gradient(transparent, #000 25%, #000 60%, transparent); }
+.st-in { position: relative; margin-top: -2.5rem; padding: 0 var(--pad); }
+#statement h2 { font-size: clamp(3.1rem, 9.2vw, 9rem); }
+.st-in p { margin-top: 1.8rem; max-width: 25em; font-size: clamp(1.1rem, 1.45vw, 1.35rem); line-height: 1.6; }
+
+.frame img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 30%; }
+
+/* ── 3 experience ── */
+#experience { padding: var(--gap) var(--pad); background: var(--charcoal); }
+.xp-list { display: grid; gap: 4.5rem; margin-top: 3.5rem; }
+.xp img { width: 100%; height: auto; object-fit: cover; }
+.xp.wide img { aspect-ratio: 3 / 2; }
+.xp.tall img { aspect-ratio: 4 / 5; }
+.xp.tall { width: 80%; }
+.xp-2 { justify-self: end; }
+.xp-2 img { object-position: 52% 50%; }
+.xp-3 img { object-position: 53% 50%; }
+.xp h3 { margin-top: 1.4rem; }
+.xp p { margin-top: 0.6rem; max-width: 25em; color: var(--smoke); }
+
+/* ── 4 editions ── */
+#editions { padding: var(--gap) var(--pad); }
+.ed-list { display: grid; gap: 1.25rem; margin-top: 3.5rem; }
+.ed { position: relative; display: flex; align-items: flex-end; min-height: 31rem; padding: 0.9rem; overflow: hidden; }
+.ed > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ed:first-child > img { object-position: 55% 50%; }
+.ed-box { width: 100%; padding: 1.4rem 1.4rem 1.5rem; border-radius: 14px; background-color: rgba(24, 19, 18, 0.62); }
+.ed-when { margin-top: 0.5rem; font-size: 0.875rem; color: #d9d2c8; }
+.ed-when + p { margin-top: 0.8rem; }
+.ed-box .btn { margin-top: 1.3rem; }
+
+/* ── 5 gallery ── */
+#gallery { padding-bottom: var(--gap); }
+#gallery h2 { padding: 0 var(--pad); }
+.gal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-top: 3.5rem; }
+.gal li { overflow: hidden; aspect-ratio: 3 / 4; }
+.gal img { width: 100%; height: 100%; object-fit: cover; }
+.g1, .g6 { grid-column: 1 / -1; }
+.gal .g1, .gal .g6 { aspect-ratio: 16 / 10; }
+.g7 { grid-column: 1 / -1; }
+.gal .g7 { aspect-ratio: 16 / 9; }
+.g2 img { object-position: 57% 50%; }
+.g3 img { object-position: 62% 50%; }
+.g4 img { object-position: 54% 50%; }
+.g5 img { object-position: 47% 50%; }
+
+/* ── 6 next ── */
+#next { position: relative; display: flex; align-items: flex-end; min-height: min(90vh, 46rem); overflow: hidden; }
+#next > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+#next::after { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--night), transparent 22%, transparent 35%, rgba(9, 8, 10, 0.8) 72%, var(--night)); }
+#next .tag { left: var(--pad); top: auto; bottom: 1.2rem; }
+.nx-in { position: relative; z-index: 1; padding: 0 var(--pad) 5.5rem; }
+.nx-in > p { margin-top: 1.2rem; font-size: 1.1rem; }
+
+/* ── 7 footer ── */
+#footer { display: grid; gap: 2.2rem; padding: 4rem var(--pad) calc(2.5rem + env(safe-area-inset-bottom)); }
+.ft-logo img { width: 104px; height: auto; }
+.ft-logo { justify-self: start; }
+.ft-links { display: flex; flex-wrap: wrap; gap: 0 1.6rem; font-size: 0.95rem; }
+.ft-links a { display: inline-block; padding: 0.65rem 0; text-decoration: none; }
+.ft-links a:hover { color: var(--gold); }
+.ft-legal { font-size: 0.8rem; color: var(--smoke); }
+
+/* ── tablet and desktop ── */
+@media (min-width: 768px) {
+  .xp-list { grid-template-columns: repeat(12, 1fr); column-gap: 1.5rem; row-gap: 6rem; margin-top: 5rem; }
+  .xp.tall { width: auto; justify-self: stretch; }
+  .xp-1 { grid-column: 1 / 8; }
+  .xp-2 { grid-column: 9 / 13; margin-top: 9rem; }
+  .xp-3 { grid-column: 1 / 6; }
+  .xp-4 { grid-column: 7 / 13; align-self: end; }
+  .ed-list { grid-template-columns: 1fr 1fr; margin-top: 4.5rem; }
+  .ed { min-height: 0; aspect-ratio: 5 / 6; padding: 1.25rem; }
+  .ed:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; justify-content: flex-end; }
+  .ed:first-child .ed-box { width: 24rem; }
+  .gal { grid-template-columns: repeat(12, 1fr); gap: 0.75rem; padding: 0 0.75rem; margin-top: 4.5rem; }
+  .gal .g1 { grid-column: 1 / 9; aspect-ratio: 16 / 10; }
+  .gal .g2 { grid-column: 9 / 13; aspect-ratio: auto; position: relative; }
+  .g2 img { position: absolute; inset: 0; }
+  .g3 { grid-column: 1 / 5; } .g4 { grid-column: 5 / 9; } .g5 { grid-column: 9 / 13; }
+  .gal .g6 { grid-column: 1 / 7; aspect-ratio: 16 / 10; }
+  .gal .g7 { grid-column: 7 / 13; aspect-ratio: 16 / 10; }
+  #next { min-height: min(100vh, 60rem); }
+  #footer { grid-template-columns: 1fr auto; align-items: end; padding-top: 6rem; }
+  .ft-legal { grid-column: 1 / -1; padding-top: 1.6rem; border-top: 1px solid var(--line); }
 }
-/* short and wide: a phone on its side */
-@media (max-height: 620px) and (min-aspect-ratio: 1001/1000) {
-  .hero-in { gap: 1rem; }
-  .hero-controls button { min-width: 0; padding: 0 0.95rem; font-size: 0.8rem; }
-  .hero-place { font-size: 0.85rem; }
+@media (min-width: 1000px) {
+  #nav img { width: 104px; }
+  /* the candle stands to the right of the words */
+  #statement { display: grid; align-items: center; min-height: min(100vh, 58rem); padding: 0; }
+  #statement > img { position: absolute; top: 0; right: 0; width: 72%; height: 100%; aspect-ratio: auto; object-position: 30% 50%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 40%), linear-gradient(transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(to right, transparent, #000 40%), linear-gradient(transparent, #000 20%, #000 80%, transparent);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .st-in { margin: 0; }
+  .frame img { aspect-ratio: 21 / 9; }
+  .ed:not(:first-child) { aspect-ratio: 5 / 4; }
+  .ed:not(:first-child) .ed-box { width: 22rem; }
 }

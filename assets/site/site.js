@@ -40,8 +40,10 @@
   var playBtn = $('#hero-play');
   var soundBtn = $('#hero-sound');
   function label() {
-    playBtn.textContent = film.paused ? 'Reproducir' : 'Pausar';
-    soundBtn.textContent = film.muted ? 'Activar sonido' : 'Quitar sonido';
+    playBtn.classList.toggle('is-on', !film.paused);
+    playBtn.setAttribute('aria-label', film.paused ? 'Play video' : 'Pause video');
+    soundBtn.classList.toggle('is-on', !film.muted);
+    soundBtn.setAttribute('aria-label', film.muted ? 'Turn sound on' : 'Turn sound off');
   }
   ['play', 'pause', 'volumechange'].forEach(function (name) { film.addEventListener(name, label); });
   playBtn.addEventListener('click', function () {
