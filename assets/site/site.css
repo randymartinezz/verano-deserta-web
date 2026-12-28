@@ -77,7 +77,7 @@ button, input, textarea { font: inherit; color: inherit; }
 #nav {
   position: fixed; z-index: 20; inset: 0 0 auto;
   padding: calc(0.7rem + env(safe-area-inset-top)) var(--pad) 0.7rem;
-  background: linear-gradient(rgba(9, 8, 10, 0.85) 35%, transparent);
+  background: linear-gradient(rgba(9, 8, 10, 0.85) 35%, rgba(9, 8, 10, 0.62) 72%, transparent);
   pointer-events: none;
 }
 #nav a { display: inline-block; pointer-events: auto; }
@@ -112,7 +112,12 @@ button, input, textarea { font: inherit; color: inherit; }
 @media (min-aspect-ratio: 1001/1000) {
   .hero { position: relative; height: 100vh; height: 100svh; min-height: 320px; padding: 0; overflow: hidden; }
   .hero-media, .hero-shade { position: absolute; inset: 0; aspect-ratio: auto; }
-  .hero-shade { display: block; background: linear-gradient(transparent 52%, rgba(9, 8, 10, 0.68) 76%, rgba(9, 8, 10, 0.9)); }
+  .hero-shade {
+    /* measured from the logo, so bright frames never wash it out at any window height */
+    --logo-top: calc(min(30vw, 480px, 60vh) * 0.484 + 5rem);
+    display: block;
+    background: linear-gradient(to top, rgba(9, 8, 10, 0.9), rgba(9, 8, 10, 0.64) var(--logo-top), transparent calc(var(--logo-top) + 9rem));
+  }
   .hero-in {
     position: absolute; inset: auto 0 0;
     flex-direction: row; align-items: flex-end;
@@ -130,9 +135,8 @@ button, input, textarea { font: inherit; color: inherit; }
 @media (min-width: 1024px) {
   #nav img { width: 116px; }
 }
-/* short and wide (a phone on its side): the logo reaches higher, so the shade does too */
+/* short and wide: a phone on its side */
 @media (max-height: 620px) and (min-aspect-ratio: 1001/1000) {
-  .hero-shade { background: linear-gradient(rgba(9, 8, 10, 0.1), rgba(9, 8, 10, 0.62) 50%, rgba(9, 8, 10, 0.9)); }
   .hero-in { gap: 1rem; }
   .hero-controls button { min-width: 0; padding: 0 0.95rem; font-size: 0.8rem; }
   .hero-place { font-size: 0.85rem; }
