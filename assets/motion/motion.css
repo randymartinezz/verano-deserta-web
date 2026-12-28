@@ -1,0 +1,66 @@
+/* Scroll layouts, only under html.motion (set in <head> before first paint).
+   Pinning is CSS position:sticky, so scrolling stays native. Heights are fixed
+   here, never by script. Pinned scenes need a screen at least 560px tall. */
+
+.motion .veil { display: block; }
+
+@media (min-height: 560px) {
+
+  /* a pinned scene, plus one extra screen while the next chapter covers it */
+  .motion #home { height: 270vh; height: 270svh; } /* the video stays alone on screen for a while */
+  .motion .hero { position: sticky; top: 0; }
+  .motion .hero-sight { height: 170vh; height: 170svh; }
+  .motion #philosophy { height: 700vh; height: 700svh; }
+  .motion #philosophy, .motion #legacy { margin-top: -100vh; margin-top: -100svh; z-index: 1; }
+  .motion #legacy { z-index: 2; }
+  .motion #partners, .motion #objects, .motion #future { z-index: 2; }
+
+  .motion .ph-stage, .motion .ob-stage {
+    position: sticky; top: 0;
+    height: 100vh; height: 100svh;
+    overflow: hidden;
+  }
+
+  /* 02: the title parts and four scenes open one over the other */
+  .motion .ph-title { position: absolute; inset: 0; padding: 0 var(--pad); display: flex; flex-direction: column; justify-content: center; gap: 0.05em; }
+  .motion .ph-title span { will-change: transform; }
+  .motion .ph-scene { position: absolute; inset: 0; min-height: 0; clip-path: inset(calc(var(--t, 0) * 1%) calc(var(--s, 0) * 1%) round calc(var(--r, 0) * 1px)); }
+  .motion .ph-scene > .slot { will-change: transform; }
+  .motion .ph-scene .ph-copy { padding-bottom: 4.5rem; }
+
+  /* 05: the camera moves in on the cap */
+  .motion #objects { height: 480vh; height: 480svh; }
+  .motion .ob-stage { padding: 0; }
+  .motion .ob-title { position: absolute; left: var(--pad); right: var(--pad); top: 13%; }
+  .motion .ob-title span + span { text-align: right; }
+  .motion .ob-cap { --w: min(92vw, 74vh); position: absolute; left: calc(50% - var(--w) / 2); top: calc(56% - var(--w) * 0.35); width: var(--w); margin: 0; will-change: transform; }
+  .motion .ob-tag { position: absolute; left: var(--pad); right: var(--pad); bottom: 1rem; }
+  .motion .ob-beats { display: block; position: absolute; left: var(--pad); right: var(--pad); bottom: 13%; margin: 0; height: 3.2em; font-size: clamp(1.7rem, 7vw, 4.4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+  .motion .ob-beats li { position: absolute; inset: auto 0 0; border: 0; padding: 0; text-shadow: 0 2px 30px #000; }
+  .motion .ob-buy { position: absolute; left: var(--pad); right: var(--pad); bottom: 9%; font-size: 1.125rem; font-weight: 500; }
+
+  /* 06 */
+  .motion #future { height: 200vh; height: 200svh; }
+  .motion .fu-stage { position: sticky; top: 0; height: 100vh; height: 100svh; }
+  .motion .fu-in { padding-bottom: 0; }
+}
+
+/* upright screens: the video goes on into chapter 02. The hero stays pinned a
+   while longer and shows through, with the title above and below the video. */
+@media (max-aspect-ratio: 1/1) and (min-height: 560px) {
+  .motion #home { height: 350vh; height: 350svh; }
+  .motion .hero { height: 100vh; height: 100svh; min-height: 0; }
+  .motion .hero-sight { height: 240vh; height: 240svh; }
+  .motion #philosophy { margin-top: -220vh; margin-top: -220svh; background: none; pointer-events: none; }
+  .motion .ph-title { gap: calc(56.25vw + 1.6rem); }
+}
+
+/* 03 on large screens: vertical scroll moves the editions sideways */
+@media (min-width: 901px) and (min-height: 560px) {
+  .motion #legacy { height: 320vh; height: 320svh; padding: 0; }
+  .motion .lg-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+  .motion .lg-window { overflow: visible; margin-top: 4vh; }
+  .motion .lg-track { gap: 2rem; will-change: transform; }
+  .motion .lg-card { width: min(27vw, 42vh); }
+  .motion .lg-title { font-size: min(7vw, 13vh); }
+}

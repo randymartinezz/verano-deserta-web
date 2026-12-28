@@ -1,0 +1,163 @@
+/* VERANO DESERT® — homepage. Mobile first. */
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('montserrat.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('bodoni-moda.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --night: #09080a;
+  --cream: #ece6dd;
+  --smoke: #aaa39b;
+  --gold: #d0a565;
+  --pad: clamp(1.25rem, 5vw, 5rem);
+  --sans: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --display: 'Bodoni Moda', 'Didot', 'Bodoni MT', 'Times New Roman', serif;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  background: var(--night);
+  color: var(--cream);
+  font: 400 1rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+html:not(.entered) { overflow: hidden; }
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+#site:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+h1 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+/* a lower optical size keeps the hairlines visible over pictures and on phones */
+h1 { font-variation-settings: 'opsz' 34; letter-spacing: -0.022em; line-height: 1; }
+
+/* ── glass: every button and box on the site ──
+   same recipe as the agency CRM (tint, lit edge, sheen from the top left) in the
+   brand's cream. The blur is only for glass over a picture: add .glass-blur */
+.glass {
+  position: relative; isolation: isolate; overflow: hidden;
+  border: 1px solid rgba(236, 230, 221, 0.3);
+  background-color: rgba(236, 230, 221, 0.1);
+  color: #fff;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28), inset 0 -10px 16px -14px rgba(0, 0, 0, 0.35);
+}
+.glass::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(120% 140% at 20% -20%, rgba(236, 230, 221, 0.34), rgba(236, 230, 221, 0.09) 35%, transparent 60%);
+}
+.glass-blur {
+  background-color: rgba(38, 32, 29, 0.46);
+  -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%);
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 0 1.5rem;
+  border-radius: 999px;
+  font-size: 0.875rem; font-weight: 500; line-height: 1.2; white-space: nowrap; text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s, border-color 0.18s;
+}
+.btn.glass:hover { background-color: rgba(236, 230, 221, 0.24); border-color: rgba(236, 230, 221, 0.6); }
+/* the second action: the same glass, clearer */
+.btn-soft { border-color: rgba(236, 230, 221, 0.22); background-color: rgba(38, 32, 29, 0.24); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18); }
+.btn-soft::before { opacity: 0.45; }
+.icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
+.icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.icon:not(.is-on) .when-on, .icon.is-on .when-off { display: none; }
+
+
+/* ── age gate ── */
+#gate {
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-items: center;
+  overflow: auto;
+  background: var(--night);
+  text-align: center;
+  transition: opacity 0.6s ease 0.15s, visibility 0s 0.75s;
+}
+.entered #gate { opacity: 0; visibility: hidden; }
+.gate-glow { position: absolute; inset: 0; background: radial-gradient(70% 40% at 50% 100%, rgba(214, 92, 34, 0.5), transparent 75%); }
+.gate-in { position: relative; padding: 2rem var(--pad); }
+.gate-logo { width: min(46vw, 220px, 50vh); height: auto; margin: 0 auto; }
+.gate-title { margin: 2.6rem auto 1.6rem; }
+
+/* ── top bar: only the wordmark, without the waves ── */
+#nav { position: absolute; z-index: 5; top: 0; left: 0; padding: calc(1.05rem + env(safe-area-inset-top)) var(--pad) 0; }
+#nav a { display: block; padding: 0.15rem 0; }
+#nav img { width: 92px; height: auto; }
+
+/* ── 01 hero ──
+   upright screens: the video keeps its own horizontal shape, edge to edge under
+   the bar, and nothing sits on top of it */
+.hero {
+  position: relative;
+  display: flex; flex-direction: column;
+  min-height: 100vh; min-height: 100svh;
+  padding-top: calc(4.2rem + env(safe-area-inset-top));
+}
+.hero-media { position: relative; flex: none; aspect-ratio: 16 / 9; overflow: hidden; }
+.hero-media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#hero-video { opacity: 0; transition: opacity 0.4s; }
+#hero-video.on { opacity: 1; }
+.hero-shade { display: none; }
+.hero-controls { display: flex; justify-content: flex-end; gap: 0.6rem; padding: 0.9rem var(--pad) 0; }
+.hero-in { margin: clamp(0rem, 5svh - 1.6rem, 3rem) 0 auto; padding: 0.75rem var(--pad) 1.25rem; }
+h1 { font-size: clamp(2.9rem, 16.4vw, 6.6rem); }
+h1 span { display: block; }
+.hero-sub { margin-top: 1.25rem; max-width: 27em; color: var(--cream); }
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 1.75rem; }
+.hero-scroll {
+  align-self: flex-start;
+  display: flex; align-items: center; gap: 0.8rem;
+  min-height: 44px; margin: 0 var(--pad) calc(0.8rem + env(safe-area-inset-bottom));
+  font-size: 0.8rem; color: var(--smoke); text-decoration: none;
+}
+.hero-scroll::before { content: ''; width: 1px; height: 30px; background: linear-gradient(transparent, var(--gold)); }
+
+/* wide screens: the video fills them, darkened only where the text is */
+@media (min-aspect-ratio: 1001/1000) {
+  .hero { height: 100vh; height: 100svh; min-height: 340px; padding: 0; overflow: hidden; justify-content: flex-end; }
+  .hero-media, .hero-shade { position: absolute; inset: 0; aspect-ratio: auto; }
+  .hero-shade {
+    display: block;
+    background:
+      linear-gradient(rgba(9, 8, 10, 0.72), rgba(9, 8, 10, 0.55) 4.5rem, transparent 9.5rem),
+      linear-gradient(to top, rgba(9, 8, 10, 0.85), rgba(9, 8, 10, 0.1) 60%, transparent 75%);
+  }
+  /* a shade that follows the words, so white flashes in the video never hide them */
+  .hero-in::before {
+    content: ''; position: absolute; z-index: -1; inset: -9rem 0 0;
+    background: linear-gradient(to right, rgba(9, 8, 10, 0.66), rgba(9, 8, 10, 0.62) 42%, transparent 72%);
+    -webkit-mask-image: linear-gradient(transparent, #000 7.5rem); mask-image: linear-gradient(transparent, #000 7.5rem);
+  }
+  .hero-in { position: relative; z-index: 1; margin: 0; padding: 0 var(--pad) clamp(1.2rem, 7vh, 4.5rem); }
+  h1 { font-size: min(7.4vw, 15vh, 8rem); }
+  .hero-sub { margin-top: clamp(0.6rem, 2.4vh, 1.5rem); font-size: clamp(0.95rem, 1.25vw, 1.2rem); }
+  .hero-cta { margin-top: clamp(0.8rem, 3.6vh, 2.2rem); }
+  .hero-controls { position: absolute; z-index: 2; right: var(--pad); bottom: clamp(1.2rem, 7vh, 4.5rem); padding: 0; }
+  .hero-scroll { position: absolute; z-index: 2; left: 50%; bottom: 0; margin: 0; transform: translateX(-50%); flex-direction: column-reverse; gap: 0.4rem; color: var(--cream); }
+  .hero-scroll::before { height: clamp(24px, 5vh, 48px); background: linear-gradient(var(--gold), transparent); order: -1; }
+}
+@media (min-aspect-ratio: 1001/1000) and (max-height: 500px) { .hero-scroll { display: none; } }
+
+/* ── small phones and desktop ── */
+@media (max-width: 359px) {
+  h1 { font-size: 2.9rem; }
+  .hero-sub, .hero-cta { margin-top: 1rem; }
+  .hero-cta .btn { padding: 0 1.1rem; }
+}
+@media (min-width: 1000px) {
+  #nav img { width: 104px; }
+}
