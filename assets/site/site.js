@@ -1,14 +1,8 @@
-/* VERANO DESERT® — gate, menu and hero video. */
+/* VERANO DESERT® — age gate and hero video. */
 (function () {
   'use strict';
   var root = document.documentElement;
   var $ = function (sel) { return document.querySelector(sel); };
-
-  /* ── menu ── */
-  var menu = $('#menu');
-  $('#menu-open').addEventListener('click', function () { menu.showModal(); });
-  $('#menu-close').addEventListener('click', function () { menu.close(); });
-  menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.close(); });
 
   /* ── hero video: lighter file for phones; it plays only in view ── */
   var film = $('#hero-video');
