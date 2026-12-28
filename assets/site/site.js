@@ -4,6 +4,13 @@
   var root = document.documentElement;
   var $ = function (sel) { return document.querySelector(sel); };
 
+  /* keyboard: bring the hero back when one of its buttons gets focus while covered */
+  $('.hero-controls').addEventListener('focusin', function (e) {
+    if (e.target.matches(':focus-visible') && window.scrollY > window.innerHeight * 0.6) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  });
+
   /* ── menu ── */
   var menu = $('#menu');
   $('#menu-open').addEventListener('click', function () { menu.showModal(); });
@@ -11,10 +18,19 @@
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.close(); });
 
   /* ── videos in slots: right crop for the screen; they play only in view ── */
+  var upright = matchMedia('(max-aspect-ratio: 1/1)');
   function pickSource(v) {
-    if (v.src) return;
-    var tall = matchMedia('(max-aspect-ratio: 1/1)').matches;
-    v.src = (tall ? v.dataset.tall : v.dataset.wide) || v.dataset.tall || v.dataset.wide;
+    var file = (upright.matches ? v.dataset.tall : v.dataset.wide) || v.dataset.tall || v.dataset.wide;
+    if (v.getAttribute('src') !== file) v.src = file;
+  }
+  /* the phone was turned: change the crop and go on from the same moment */
+  function turned() {
+    document.querySelectorAll('.slot-video[src]').forEach(function (v) {
+      var at = v.currentTime, running = !v.paused;
+      pickSource(v);
+      v.addEventListener('loadedmetadata', function () { v.currentTime = at; }, { once: true });
+      if (running) play(v);
+    });
   }
   function play(v) {
     pickSource(v);
@@ -27,15 +43,19 @@
       !matchMedia('(prefers-reduced-motion: reduce)').matches;
     var seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        var v = entry.target;
+        var v = entry.target.vdVideo;
         if (!entry.isIntersecting) v.pause();
         else if (v.dataset.stopped ? v.dataset.stopped === 'no' : auto) play(v);
       });
     });
     document.querySelectorAll('.slot-video').forEach(function (v) {
       v.addEventListener('playing', function () { v.classList.add('on'); });
-      seen.observe(v);
+      /* the pinned hero stays in view under the next chapter: watch its marker instead */
+      var mark = v.id === 'hero-video' ? $('.hero-sight') : v;
+      mark.vdVideo = v;
+      seen.observe(mark);
     });
+    upright.addEventListener('change', turned);
   }
 
   /* ── hero video controls ── */
@@ -65,6 +85,7 @@
       try { sessionStorage.setItem('vd-age', 'ok'); } catch (e) {}
       site.inert = false;
       root.classList.add('entered');
+      site.focus({ preventScroll: true });
       startVideos();
     });
   } else {
@@ -75,6 +96,6 @@
   $('#apply').addEventListener('submit', function (e) {
     e.preventDefault();
     this.querySelector('.form-note').textContent =
-      'Vista previa: el formulario todavía no envía nada. Escríbenos a management@veranodesert.com.';
+      'No se envió: este formulario todavía no está conectado. Escríbenos a management@veranodesert.com.';
   });
 })();

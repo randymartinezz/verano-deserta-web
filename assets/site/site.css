@@ -37,6 +37,7 @@ ul, ol { list-style: none; }
 button, input, textarea { font: inherit; color: inherit; }
 section { position: relative; overflow-x: clip; }
 .nw { white-space: nowrap; }
+#site:focus { outline: none; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
 
 .display {
@@ -73,10 +74,14 @@ section { position: relative; overflow-x: clip; }
 .slot[data-tag]::after {
   content: 'Provisional: ' attr(data-tag);
   position: absolute;
-  left: 1rem; right: 1rem; bottom: 1rem;
+  left: 1rem; bottom: 1rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  background: rgba(9, 8, 10, 0.78);
   font-size: 0.75rem;
   line-height: 1.4;
-  color: rgba(232, 226, 217, 0.85);
+  color: var(--cream);
 }
 .light-ember[data-tag]::before { background:
   radial-gradient(60% 34% at 68% 66%, rgba(255, 96, 36, 0.75), transparent 72%),
@@ -149,9 +154,10 @@ section { position: relative; overflow-x: clip; }
   display: grid; place-items: center;
   background: var(--night);
 }
+.hero-sight { position: absolute; top: 0; left: 0; width: 1px; height: 100%; pointer-events: none; }
 .hero-media, .hero-shade, .veil { position: absolute; inset: 0; }
 /* the video is the protagonist: only its lower edge is darkened, for the logo */
-.hero-shade { background: linear-gradient(transparent 52%, rgba(9, 8, 10, 0.62) 78%, rgba(9, 8, 10, 0.9)); }
+.hero-shade { background: linear-gradient(transparent 52%, rgba(9, 8, 10, 0.68) 76%, rgba(9, 8, 10, 0.9)); }
 .slot-video { opacity: 0; transition: opacity 0.4s; }
 .slot-video.on { opacity: 1; }
 .hero-in {
@@ -217,7 +223,7 @@ section { position: relative; overflow-x: clip; }
   background: rgba(9, 8, 10, 0.35); font-weight: 400; font-size: 1rem; resize: vertical;
 }
 #apply .btn { justify-self: start; }
-.form-note { min-height: 1.6em; }
+.form-note { color: var(--gold); }
 
 /* ── 05 objects ── */
 #objects { background: var(--night); }

@@ -9,6 +9,7 @@
   /* a pinned scene, plus one extra screen while the next chapter covers it */
   .motion #home { height: 270vh; height: 270svh; } /* the video stays alone on screen for a while */
   .motion .hero { position: sticky; top: 0; }
+  .motion .hero-sight { height: 170vh; height: 170svh; }
   .motion #philosophy { height: 700vh; height: 700svh; }
   .motion #philosophy, .motion #legacy { margin-top: -100vh; margin-top: -100svh; z-index: 1; }
   .motion #legacy { z-index: 2; }

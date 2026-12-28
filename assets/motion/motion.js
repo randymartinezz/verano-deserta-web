@@ -130,12 +130,13 @@
     gsap.set(beats.concat('.ob-buy'), { opacity: 0 });
 
     scrub('#objects', 'top bottom', 'top top')
-      .fromTo(cap, { scale: 0.55, rotation: -10, yPercent: 40 }, { scale: 1, rotation: 0, yPercent: 0 });
+      /* the drawing arrives, its box is moved below: two scrubs never share an element */
+      .fromTo('.ob-cap svg', { scale: 0.55, rotation: -10, yPercent: 40 }, { scale: 1, rotation: 0, yPercent: 0 });
 
     var tl = scrub('#objects', 'top top', 'bottom bottom');
     tl.to(line[0], { xPercent: -60, opacity: 0, duration: 0.6 }, 0.1)
       .to(line[1], { xPercent: 60, opacity: 0, duration: 0.6 }, 0.1)
-      .to(cap, { scale: zoom, xPercent: zoom * 17, yPercent: zoom * 18, rotation: 5, duration: 0.8, immediateRender: false }, 0.2)
+      .to(cap, { scale: zoom, xPercent: zoom * (c.wide ? 25 : 17), yPercent: zoom * 18, rotation: 5, duration: 0.8 }, 0.2)
       .to(cap, { xPercent: 0, yPercent: -zoom * 5, rotation: -3, duration: 0.7 }, 1.35)
       .to(cap, { scale: zoom * 1.55, xPercent: 0, yPercent: -zoom * 7, rotation: 0, duration: 0.7 }, 2.35)
       .to(cap, { scale: 1, xPercent: 0, yPercent: -8, duration: 0.6 }, 3.35)
