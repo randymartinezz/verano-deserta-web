@@ -200,7 +200,8 @@ section { position: relative; overflow-x: clip; }
   }
   .hero-controls { order: -1; }
   .hero-brand { margin: auto 0; padding: 1.5rem 0; }
-  .hero-mark img { width: min(78vw, 520px); margin: 0 auto; }
+  /* as large as the room left under the video and the buttons allows */
+  .hero-mark img { width: min(78vw, 520px, max(110px, (100vh - 56.25vw - 15.5rem) * 2)); width: min(78vw, 520px, max(110px, (100svh - 56.25vw - 15.5rem) * 2)); margin: 0 auto; }
 }
 
 /* ── 02 philosophy ── */
@@ -292,6 +293,8 @@ section { position: relative; overflow-x: clip; }
   .fu-in { padding-top: 8rem; }
   .fu-title { font-size: min(11vw, 22vh); }
   .fu-sun { left: 80%; width: min(30vw, 52vh); margin-left: calc(min(30vw, 52vh) / -2); }
+}
+@media (min-width: 1024px) and (min-aspect-ratio: 1001/1000) {
   .hero-in { flex-direction: row; justify-content: space-between; align-items: flex-end; text-align: left; padding-bottom: 2.5rem; }
   .hero-mark img { width: min(30vw, 480px, 60vh); margin: 0; }
 }

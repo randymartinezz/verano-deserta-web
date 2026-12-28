@@ -66,6 +66,7 @@
     var film = document.querySelector('.hero-media');
     scrub('#home', 'top top', function () { return '+=' + window.innerHeight * 1.3; })
       .fromTo('.hero-controls', { opacity: 1 }, { opacity: 0, duration: 0.15 }, 0)
+      .set('.hero-controls', { pointerEvents: 'none' }, 0.12) /* hidden buttons must not take taps */
       .fromTo('.hero-brand', { y: 0, scale: 1 }, { y: function () { return window.innerHeight * 0.3; }, scale: 1.3, duration: 0.6 }, 0)
       .fromTo('.hero-brand', { opacity: 1 }, { opacity: 0, duration: 0.35 }, 0.15)
       .fromTo(film, { y: 0 }, {
@@ -91,8 +92,15 @@
 
     /* the chapter arrives: the two halves come together */
     scrub('#philosophy', 'top bottom', 'top top')
-      .fromTo(line[0], { xPercent: -45 }, { xPercent: 0 }, 0)
+      .fromTo(line[0], { xPercent: c.upright ? -115 : -45 }, { xPercent: 0 }, 0)
       .fromTo(line[1], { xPercent: 45 }, { xPercent: 0 }, 0);
+    if (c.upright) {
+      /* the first line slides in at its own height, so it never crosses the video */
+      gsap.fromTo(line[0], { y: function () { return -window.innerHeight; } }, {
+        y: 0, ease: 'none',
+        scrollTrigger: { trigger: '#philosophy', start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true }
+      });
+    }
 
     /* 0–5 pinned · the last screen of the section is covered by chapter 03 */
     var tl = scrub('#philosophy', 'top top', 'bottom bottom');
