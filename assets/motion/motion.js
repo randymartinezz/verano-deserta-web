@@ -256,11 +256,17 @@
   /* The page gets longer after it loads, so the browser would restore the wrong
      position on back, reload and #links. Save and restore it here instead. */
   function keepPlace() {
-    var KEY = 'vd-scroll';
+    /* one saved position per history entry */
+    var state = history.state || {};
+    if (!state.vdEntry) {
+      state = Object.assign({}, state, { vdEntry: Date.now().toString(36) });
+      history.replaceState(state, '');
+    }
+    var KEY = 'vd-scroll-' + state.vdEntry;
     var nav = performance.getEntriesByType('navigation')[0];
     var returning = nav && (nav.type === 'reload' || nav.type === 'back_forward');
     var saved = null;
-    try { saved = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {}
+    try { saved = sessionStorage.getItem(KEY); } catch (e) {}
 
     function restore() {
       ScrollTrigger.refresh();
@@ -331,9 +337,12 @@
 
   /* keyboard users: bring a covered panel back when something inside it gets focus */
   function keepFocusVisible() {
-    $('#home-hero').addEventListener('focusin', function (e) {
-      if (!root.classList.contains('motion') || !e.target.matches(':focus-visible')) return;
-      window.scrollTo({ top: 0, behavior: 'instant' });
+    var hero = $('#home-hero');
+    hero.addEventListener('focusin', function (e) {
+      /* a hero that is not pinned scrolls into view by itself */
+      if (!e.target.matches(':focus-visible') || getComputedStyle(hero).position !== 'sticky') return;
+      var bottom = e.target.offsetTop + e.target.offsetHeight + 24;
+      window.scrollTo({ top: Math.max(0, bottom - window.innerHeight), behavior: 'instant' });
     });
     $$('.arc-card').forEach(function (card) {
       card.addEventListener('focusin', function (e) {
