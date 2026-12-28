@@ -256,17 +256,21 @@
   /* The page gets longer after it loads, so the browser would restore the wrong
      position on back, reload and #links. Save and restore it here instead. */
   function keepPlace() {
-    /* one saved position per history entry */
-    var state = history.state || {};
-    if (!state.vdEntry) {
-      state = Object.assign({}, state, { vdEntry: Date.now().toString(36) });
-      history.replaceState(state, '');
+    /* one saved position per history entry; #links create new entries */
+    function key() {
+      var state = history.state || {};
+      if (!state.vdEntry) {
+        state = Object.assign({}, state, { vdEntry: Date.now().toString(36) });
+        history.replaceState(state, '');
+      }
+      return 'vd-scroll-' + state.vdEntry;
     }
-    var KEY = 'vd-scroll-' + state.vdEntry;
+    window.addEventListener('hashchange', key);
+
     var nav = performance.getEntriesByType('navigation')[0];
     var returning = nav && (nav.type === 'reload' || nav.type === 'back_forward');
     var saved = null;
-    try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+    try { saved = sessionStorage.getItem(key()); } catch (e) {}
 
     function restore() {
       ScrollTrigger.refresh();
@@ -288,7 +292,7 @@
     window.addEventListener('pagehide', function () {
       if (!root.classList.contains('motion')) return;
       history.scrollRestoration = 'manual';
-      try { sessionStorage.setItem(KEY, Math.round(window.scrollY)); } catch (e) {}
+      try { sessionStorage.setItem(key(), Math.round(window.scrollY)); } catch (e) {}
     });
     window.addEventListener('pageshow', function (e) {
       if (e.persisted) history.scrollRestoration = 'auto';
