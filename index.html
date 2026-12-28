@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/opt/hero/hero-mobile-750.avif 750w, assets/opt/hero/hero-mobile-1080.avif 1080w" imagesizes="100vw" media="(max-aspect-ratio: 999/1000)">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/opt/hero/hero-wide-1280.avif 1280w, assets/opt/hero/hero-wide-1920.avif 1920w" imagesizes="100vw" media="(min-aspect-ratio: 1/1)">
   <title>VERANO DESERT® — Premium Experiences in Punta Cana</title>
   <meta name="description" content="VERANO DESERT® curates premium music and nightlife experiences in Punta Cana, Dominican Republic. Explore our past experiences and follow us for what comes next.">
   <meta name="keywords" content="VERANO DESERT, Punta Cana events, eventos Punta Cana, electronic music Punta Cana, exclusive events Punta Cana, luxury events Punta Cana, nightlife Punta Cana, premium experiences Punta Cana, DJ events Punta Cana">
@@ -2028,68 +2030,18 @@
       to   { opacity: 1; }
     }
 
-    #home-hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 2rem 15rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      background: #0a0809 url('assets/opt/bg/cta.webp') no-repeat center 38% / cover;
-    }
 
     /* dark luxury overlay — cinematic top/bottom fade */
-    #home-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(to bottom,
-          rgba(8, 4, 6, 0.80) 0%,
-          rgba(6, 3, 4, 0.38) 18%,
-          rgba(5, 2, 3, 0.18) 48%,
-          rgba(6, 3, 4, 0.52) 78%,
-          rgba(8, 4, 6, 0.90) 100%);
-      pointer-events: none;
-      z-index: 1;
-    }
 
     /* radial edge vignette — mirrors age gate treatment */
-    #home-hero::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 80% 65% at 50% 42%, transparent 25%, rgba(5, 2, 4, 0.55) 100%);
-      pointer-events: none;
-      z-index: 1;
-    }
 
     /* all direct children sit above the overlay */
-    #home-hero > * {
-      position: relative;
-      z-index: 2;
-    }
 
     /* ── hero entrance animations — fire once #main becomes visible ── */
     /* elements default to visible; animation adds the rise/fade entrance */
-    #main.visible #home-hero .hv-elem-1    { animation: hv-fade 1.4s ease 0.15s both; }
-    #main.visible #home-hero .hv-sub-byline { animation: hv-fade 1.0s ease 0.55s both; }
-    #main.visible #home-hero .hv-elem-5    { animation: hv-fade 1.1s ease 0.98s both; }
-    #main.visible #home-hero .hv-elem-6    { animation: hv-rise 1.1s ease 1.12s both; }
-    #main.visible #home-hero .hv-elem-7    { animation: hv-rise 1.1s ease 1.27s both; }
-    #main.visible #home-hero .hv-elem-brand-pair { animation: hv-fade 1.0s ease 1.44s both; }
-    #main.visible #home-hero .hv-elem-8    { animation: hv-rise 1.0s ease 1.60s both; }
 
     /* btn inside hv-elem-7: entrance + gradient together — mirrors .ag-btn exactly.
        Gradient starts at 2.30s (= 1.20s delay + 1.10s duration), matching age gate timing. */
-    #main.visible #home-hero .hv-elem-7.btn {
-      animation:
-        hv-rise          1.1s ease        1.27s both,
-        btn-gradient-shift 6s ease-in-out  2.37s infinite;
-    }
 
     /* aged-gold horizontal divider — mirrors age gate rule */
     .hero-divider {
@@ -2142,83 +2094,18 @@
     }
 
     /* ¿Quién Mató a La Nena? event logo — top center, dominant */
-    #home-hero .hero-quien-logo-wrap {
-      width: clamp(160px, 40vw, 300px);
-      margin-bottom: 2.4rem;
-      position: relative;
-      z-index: 2;
-    }
-    #home-hero .hero-quien-logo {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
 
     /* Brand pair — La Nena + Verano Desert side by side below CTA */
-    #home-hero .hero-brand-pair {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(1.6rem, 5vw, 3.2rem);
-      margin-top: 2.0rem;
-      position: relative;
-      z-index: 2;
-    }
-    #home-hero .hero-brand-pair-logo {
-      height: clamp(28px, 6vw, 44px);
-      width: auto;
-      display: block;
-      filter: brightness(0) invert(1) sepia(0.18) saturate(1.4) hue-rotate(5deg) brightness(0.99);
-    }
 
     /* Event info text — #fdf4e4 warm cream, scoped to hero only */
-    #home-hero .hero-event-label        { color: #fdf4e4; }
-    #home-hero .hero-event-item-label   { color: #fdf4e4; opacity: 0.72; }
-    #home-hero .hero-event-item-value   { color: #fdf4e4; }
-    #home-hero .hero-event-day          { color: #fdf4e4; opacity: 0.88; }
-    #home-hero .hero-venue-link         { color: #fdf4e4; opacity: 0.62; }
-    #home-hero .hero-event-sep {
-      background: linear-gradient(to bottom,
-        transparent,
-        rgba(253, 244, 228, 0.22) 30%,
-        rgba(253, 244, 228, 0.22) 70%,
-        transparent);
-    }
-    @media (max-width: 560px) {
-      #home-hero .hero-quien-logo-wrap { width: clamp(140px, 58vw, 240px); }
-      #home-hero .hero-brand-pair { gap: 1.4rem; margin-top: 1.6rem; }
-      #home-hero .hero-brand-pair-logo { height: clamp(22px, 7vw, 34px); }
-    }
 
     /* "¿QUIÉN MATÓ A LA NENA?" — main narrative question */
-    #home-hero .hero-byline {
-      font-size: 0.44rem;
-      letter-spacing: 0.48em;
-      color: rgba(176, 138, 80, 0.62);
-      margin-top: -1.0rem;
-      margin-bottom: 0.9rem;
-    }
 
     /* wider CTA */
-    #home-hero .btn {
-      min-width: clamp(200px, 44vw, 280px);
-      padding: 1.05rem 2.4rem;
-      font-size: 0.52rem;
-      letter-spacing: 0.52em;
-      margin-bottom: 0;
-    }
 
     /* urgency text pinned to bottom of section */
-    #home-hero .hero-urgency {
-      position: absolute;
-      bottom: 2.8rem;
-      left: 0; right: 0;
-      text-align: center;
-      z-index: 3;
-    }
 
     @media (max-width: 560px) {
-      #home-hero { padding: 2rem 1.4rem 13rem; }
 
       .hero-event-block {
         width: 82%;
@@ -2757,7 +2644,6 @@
     }
 
 
-
     /* ─────────────────────────────────────────
        FLOATING SPOTIFY PLAYER
        Fixed bottom-center, appears after age gate
@@ -2968,9 +2854,7 @@
     /* ── Remove all overlay/vignette layers from both hero sections ── */
     /* Pseudo-elements disabled; images render at full original brightness. */
     #hero::before,
-    #hero::after,
-    #home-hero::before,
-    #home-hero::after {
+    #hero::after {
       display: none;
     }
 
@@ -3000,8 +2884,6 @@
       .nvo-footer-est,
       .hero-dresscode-line1,
       .hero-dresscode-line2,
-      #home-hero .hero-event-label,
-      #home-hero .hero-urgency,
       .gr-label,
       .gr-sub,
       .gr-counter,
@@ -3022,7 +2904,6 @@
       }
 
       #hero .ag-btn,
-      #home-hero .btn,
       #final-cta .btn {
         font-size: 0.8125rem;
         letter-spacing: 0.2em;
@@ -3033,8 +2914,6 @@
       #hero .ag-sub,
       .hero-dresscode-line1,
       .hero-dresscode-line2,
-      #home-hero .hero-event-label,
-      #home-hero .hero-urgency,
       .gr-label,
       .gr-sub,
       .concept-label,
@@ -3143,7 +3022,6 @@
       #main > footer .footer-copyright {
         color: rgba(237, 232, 225, 0.74);
       }
-      #home-hero .hero-urgency { color: #d9b57c; }
     }
 
     /* age gate on phones held sideways: everything in one column, no overlap */
@@ -3201,6 +3079,141 @@
       #main > footer { padding-bottom: 76px; }
     }
 
+    /* ═══════════════════════════════════════════════════════════
+       CHAPTER 01 — CINEMATIC HERO
+       Scroll-linked movement lives in assets/motion/.
+    ═══════════════════════════════════════════════════════════ */
+    #cine-hero {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      min-height: 320px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #09080a;
+    }
+    #cine-hero .ch-media,
+    #cine-hero .ch-media img,
+    #cine-hero .ch-light,
+    #cine-hero .ch-shade {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #cine-hero .ch-media img {
+      object-fit: cover;
+      object-position: center 40%;
+    }
+    /* stage light that slowly rises and falls over the crowd */
+    #cine-hero .ch-light {
+      background: radial-gradient(ellipse 70% 45% at 62% 62%, rgba(255, 46, 24, 0.34), transparent 70%);
+      mix-blend-mode: screen;
+      opacity: 0.25;
+    }
+    #cine-hero .ch-shade {
+      background:
+        linear-gradient(to bottom, rgba(9,8,10,.6) 0%, rgba(9,8,10,.1) 28%, rgba(9,8,10,.12) 62%, rgba(9,8,10,.94) 100%),
+        radial-gradient(ellipse 60% 34% at 50% 50%, rgba(9,8,10,.5), transparent 100%);
+    }
+    #cine-hero .ch-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 1.5rem;
+    }
+    #cine-hero .ch-eyebrow,
+    #cine-hero .ch-line {
+      font-size: 0.75rem;
+      letter-spacing: 0.17em;
+      margin-right: -0.17em; /* optical centre: drop the last letter's tracking */
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+    #cine-hero .ch-eyebrow { color: #d0a565; margin-bottom: 1.7rem; }
+    #cine-hero .ch-line    { color: rgba(237, 232, 225, 0.88); margin-top: 1.9rem; }
+    #cine-hero h1 { margin: 0; line-height: 0; }
+    #cine-hero .ch-logo {
+      width: min(74vw, 360px, 70vh);
+      height: auto;
+      filter: brightness(0) invert(1);
+    }
+    #cine-hero .ch-cue {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      margin-left: -40px;
+      width: 80px;
+      bottom: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 44px;
+      color: rgba(237, 232, 225, 0.8);
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    #cine-hero .ch-cue i {
+      display: block;
+      width: 1px;
+      height: 42px;
+      background: linear-gradient(to bottom, #d0a565, transparent);
+      transform-origin: top;
+    }
+    @keyframes ch-cue {
+      0%   { transform: scaleY(0); opacity: 1; }
+      60%  { transform: scaleY(1); opacity: 1; }
+      100% { transform: scaleY(1); opacity: 0; }
+    }
+    @keyframes ch-light {
+      0%, 100% { opacity: 0.2; }
+      45%      { opacity: 1; }
+      60%      { opacity: 0.55; }
+    }
+    @keyframes ch-settle {
+      from { transform: scale(1.16); }
+      to   { transform: scale(1); }
+    }
+    @keyframes ch-logo {
+      from { opacity: 0; transform: scale(0.94); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @media (max-width: 370px) {
+      #cine-hero .ch-eyebrow,
+      #cine-hero .ch-line { letter-spacing: 0.06em; margin-right: -0.06em; }
+      #cine-hero .ch-content { padding: 0 1rem; }
+    }
+    @media (min-width: 901px) {
+      #cine-hero .ch-logo { width: min(32vw, 460px, 62vh); }
+      #cine-hero .ch-eyebrow,
+      #cine-hero .ch-line { font-size: 0.8125rem; letter-spacing: 0.42em; margin-right: -0.42em; }
+      #cine-hero .ch-cue { bottom: 8rem; } /* clear of the music player */
+    }
+    @media (max-height: 640px) and (min-width: 901px), (max-height: 420px) {
+      #cine-hero .ch-cue { display: none; }
+    }
+    @media (max-height: 420px) {
+      #cine-hero .ch-logo { width: min(34vw, 230px); }
+      #cine-hero .ch-eyebrow { margin-bottom: 1rem; }
+      #cine-hero .ch-line { margin-top: 1rem; }
+    }
+    /* entrance after the age gate */
+    #main.visible #cine-hero .ch-eyebrow { animation: hv-fade 1.2s ease 0.7s both; }
+    #main.visible #cine-hero h1          { animation: hv-fade 1.6s ease 0.35s both; }
+    #main.visible #cine-hero .ch-line    { animation: hv-fade 1.2s ease 1.1s both; }
+    #main.visible #cine-hero .ch-cue     { animation: hv-fade 1s ease 1.7s both; }
+    @media (prefers-reduced-motion: no-preference) {
+      #main.visible #cine-hero .ch-media img { animation: ch-settle 3.2s cubic-bezier(0.16, 1, 0.3, 1) both; }
+      #main.visible #cine-hero h1            { animation: ch-logo 2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both; }
+      #main.visible #cine-hero .ch-light     { animation: ch-light 7s ease-in-out 1.5s infinite; }
+      #main.visible #cine-hero .ch-cue i     { animation: ch-cue 2.2s ease-in-out infinite; }
+    }
   </style>
   <link rel="stylesheet" href="assets/motion/motion.css">
 </head>
@@ -3342,30 +3355,25 @@
   <!-- ── MAIN (real homepage — starts with gallery) ── -->
   <div id="main">
 
-    <!-- 1. BRAND HERO — evergreen VERANO DESERT® presentation -->
+    <!-- 1. CHAPTER 01 — CINEMATIC HERO -->
     <div id="home">
-    <section id="home-hero">
-      <div class="hero-bg" aria-hidden="true"></div>
-
-      <div class="hero-quien-logo-wrap hv-elem-1">
-        <img src="assets/logos/primary/logo.png" alt="VERANO DESERT®" class="hero-quien-logo" style="filter: brightness(0) invert(1);">
+    <section id="cine-hero" aria-label="VERANO DESERT®">
+      <div class="ch-media">
+        <picture>
+          <source media="(min-aspect-ratio: 1/1)" type="image/avif" srcset="assets/opt/hero/hero-wide-1280.avif 1280w, assets/opt/hero/hero-wide-1920.avif 1920w" sizes="100vw">
+          <source media="(min-aspect-ratio: 1/1)" type="image/webp" srcset="assets/opt/hero/hero-wide-1280.webp 1280w, assets/opt/hero/hero-wide-1920.webp 1920w" sizes="100vw">
+          <source type="image/avif" srcset="assets/opt/hero/hero-mobile-750.avif 750w, assets/opt/hero/hero-mobile-1080.avif 1080w" sizes="100vw">
+          <img src="assets/opt/hero/hero-mobile-1080.webp" srcset="assets/opt/hero/hero-mobile-750.webp 750w, assets/opt/hero/hero-mobile-1080.webp 1080w" sizes="100vw" alt="" width="1080" height="1920" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="ch-light" aria-hidden="true"></div>
       </div>
-
-      <div class="hero-dresscode hv-sub-byline">
-        <p class="hero-dresscode-line1">Punta Cana &mdash; Dominican Republic</p>
-        <p class="hero-dresscode-line2">Curated Experiences</p>
+      <div class="ch-shade" aria-hidden="true"></div>
+      <div class="ch-content">
+        <p class="ch-eyebrow">Punta Cana &mdash; Dominican Republic</p>
+        <h1><img class="ch-logo" src="assets/logos/primary/logo.png" alt="VERANO DESERT®" width="1153" height="670"></h1>
+        <p class="ch-line">Music &middot; Culture &middot; Experience</p>
       </div>
-
-      <div class="hero-divider hv-elem-5"></div>
-
-      <div class="hero-event-block hv-elem-6">
-        <p class="hero-event-label">Music &middot; Design &middot; Nightlife</p>
-      </div>
-
-      <a href="#events" class="btn hv-elem-7">Past Experiences</a>
-
-      <p class="hero-urgency hv-elem-8">The Next Chapter Is Coming &mdash; Follow @veranodesert</p>
-
+      <a class="ch-cue" href="#gallery-recap" aria-label="Scroll to the next chapter"><span>Scroll</span><i aria-hidden="true"></i></a>
       <div class="hero-veil" aria-hidden="true"></div>
     </section>
     </div>

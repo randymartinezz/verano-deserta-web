@@ -11,16 +11,13 @@
 ═══════════════════════════════════════════════════════════ */
 
 /* background layers split from their sections so they can scale */
-#home-hero,
 #final-cta { background-image: none; }
 
-#home-hero > .hero-bg,
 #final-cta > .fc-bg {
   position: absolute;
   inset: 0;
   z-index: 0;
 }
-#home-hero > .hero-bg { background: url('../opt/bg/cta.webp') no-repeat center 38% / cover; }
 #final-cta > .fc-bg   { background: url('../opt/gate/hero-age.webp') no-repeat center 35% / cover; }
 
 .hero-veil,
@@ -85,14 +82,12 @@ html.motion body { overflow: visible !important; overflow-x: clip !important; }
     margin-bottom: -100vh;
     margin-bottom: -100svh;
   }
-  .motion #home-hero {
+  .motion #cine-hero {
     position: sticky;
     top: var(--hero-top, 0px); /* negative when the hero is taller than the screen */
-    min-height: 100vh;
-    min-height: 100svh;
   }
-  .motion #home-hero > .hero-bg { will-change: transform; }
-  .motion #home-hero > .hero-veil {
+  .motion #cine-hero .ch-media { will-change: transform; }
+  .motion #cine-hero > .hero-veil {
     display: block;
     position: absolute;
     inset: 0;
@@ -100,11 +95,6 @@ html.motion body { overflow: visible !important; overflow-x: clip !important; }
     background: #000;
     opacity: 0;
     pointer-events: none;
-  }
-
-  @media (min-width: 901px) {
-    /* the next panel covers the hero, so this line sits above the music player */
-    .motion #home-hero .hero-urgency { bottom: 8.5rem; }
   }
 
   /* ── the experience: a frame grows until it fills the screen ──

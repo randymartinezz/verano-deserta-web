@@ -36,7 +36,7 @@
     buildFrames();
     splitWords($('.concept-text'));
     [$('.arc-header-title'), $('.sound-title'), $('.final-cta-heading')].forEach(splitWords);
-    $$('#home-hero > :not(.hero-bg):not(.hero-veil), .gr-card, .arc-card').forEach(function (el) {
+    $$('#cine-hero h1, .ch-eyebrow, .ch-line, .ch-cue, .gr-card, .arc-card').forEach(function (el) {
       el.classList.add('m-v');
     });
     $$('.arc-card').forEach(function (card, i) { card.style.setProperty('--i', i); });
@@ -93,13 +93,12 @@
         scrub: 0.5, invalidateOnRefresh: true
       }
     })
-      .fromTo('.hero-bg', { scale: 1 }, { scale: 1.28 }, 0)
-      .fromTo('.hero-quien-logo-wrap', { '--my': '0px', '--ms': 1 }, { '--my': h(-0.08), '--ms': 1.2 }, 0)
-      .fromTo('.hero-dresscode', { '--my': '0px' }, { '--my': h(-0.13) }, 0)
-      .fromTo('#home-hero .hero-divider', { '--my': '0px' }, { '--my': h(-0.18) }, 0)
-      .fromTo('.hero-event-block', { '--my': '0px' }, { '--my': h(-0.24) }, 0)
-      .fromTo('#home-hero .btn', { '--my': '0px' }, { '--my': h(-0.3) }, 0)
-      .fromTo('.hero-urgency', { '--my': '0px' }, { '--my': h(-0.36) }, 0)
+      .fromTo('.ch-media', { scale: 1 }, { scale: 1.32 }, 0)
+      .fromTo('#cine-hero h1', { '--my': '0px', '--ms': 1 }, { '--my': h(-0.12), '--ms': 1.18 }, 0)
+      .fromTo('.ch-eyebrow', { '--my': '0px' }, { '--my': h(-0.26) }, 0)
+      .fromTo('.ch-line', { '--my': '0px' }, { '--my': h(-0.02) }, 0)
+      .fromTo('.ch-content', { opacity: 1 }, { opacity: 0, duration: 0.45 }, 0.4)
+      .fromTo('.ch-cue', { '--my': '0px' }, { '--my': h(-0.1), duration: 0.3 }, 0)
       .fromTo('.hero-veil', { opacity: 0 }, { opacity: 0.8 }, 0);
   }
 
@@ -249,7 +248,7 @@
 
   /* a hero taller than the screen scrolls to its end before it stays in place */
   function measureHero() {
-    var el = $('#home-hero');
+    var el = $('#cine-hero');
     el.style.setProperty('--hero-top', Math.min(0, window.innerHeight - el.offsetHeight) + 'px');
   }
 
@@ -341,7 +340,7 @@
 
   /* keyboard users: bring a covered panel back when something inside it gets focus */
   function keepFocusVisible() {
-    var hero = $('#home-hero');
+    var hero = $('#cine-hero');
     hero.addEventListener('focusin', function (e) {
       /* a hero that is not pinned scrolls into view by itself */
       if (!e.target.matches(':focus-visible') || getComputedStyle(hero).position !== 'sticky') return;
